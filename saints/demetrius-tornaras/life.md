@@ -1,6 +1,6 @@
 # Demetrius Tornaras
 
-saint.gr's calendar for 19 Μαρτίου keeps a new martyr, Demetrius Tornaras, and gives him four sentences. From an early age, it says, he kept company with Turks, and he used to reproach them for their unbelief. When he was pressed to become a Mohammedan he refused with boldness, and he refused again before the judge, who then ordered him tortured harshly until he should change his faith.
+Demetrius Tornaras was a new martyr who from an early age kept company with Turks, and used to reproach them for their unbelief. When he was pressed to become a Mohammedan he refused with boldness, and he refused again before the judge, who then ordered him tortured harshly until he should change his faith. saint.gr keeps him on 19 March and tells it in four sentences.
 
 But when they saw the saint's wonderful persistence they beheaded him, in the year 1564 — granting him in that way, the page says, the heavenly kingdom he had longed for. The couplet over him turns on the exchange: Demetrius, having given his head, receives unnumbered crowns from the hand of the Lord.
 

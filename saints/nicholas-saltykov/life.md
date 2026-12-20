@@ -1,6 +1,6 @@
 # Nicholas (Saltykov)
 
-The calendar's own line is the whole of what is recorded of him here, and that line is one of the longest in this calendar's year. The Сретенский monastery's calendar for 27 ноября ст. ст. commemorates an archbishop, thirteen presbyters, eight monastics and a layman in a single clause closing on a single year: «Сщмчч. Николая , архиеп. Владимирского, Василия , Бориса , Феодора , Николая , Алексия , Иоанна , Сергия , Иоанна , Сергия , Николая , Димитрия , Владимира , Иоанна пресвитеров, прмчч. Иоасафа , Кронида , Николая , Ксенофонта , Алексия , Аполлоса , Серафима , Никона и мч. Иоанна (1937).»
+Nicholas (Saltykov) was one of twenty-three martyrs of 1937 — an archbishop, thirteen presbyters, eight monastics and a layman — whom the Sretensky monastery's calendar commemorates together on 27 November old style, in a single clause closing on that single year. It is one of the longest lines in the calendar's year, and it is almost the whole of what is recorded of him here.
 
 He stands seventeenth in it. The name page behind his place gives him the surname the line leaves out together with his grade: «Николай (Салтыков), иеромонах, сщмч.» — a hieromonk and a hieromartyr. The calendar carries no life page behind that name page and none on the day itself, and the day page's troparia all stand under other names.
 

@@ -278,6 +278,26 @@ padding is the failure this project exists to avoid. *Verified by:*
 `tests/lives.test.mjs`, three assertions, and the draft writer checks all three
 before it writes.
 
+**The house voice tells the saint, not the source** (author, 2026-11-16, after
+a five-life pilot: `theodosia-of-constantinople`, `aedesius-brother-of-amphianus`,
+`chionia-of-aquileia`, `christina-of-persia`, `nilus-of-athos`). The life is one
+story, told plainly. Calendars that agree are not named, and no sentence is
+about a page, a folder or the corpus — "the page says", "this folder", "the
+Russian life adds", a hymn the source does not print, an edit the folder once
+had. That is bookkeeping, and it belongs in `saint.json`'s notes and the commit
+message. The lede opens on the saint, never on a source. A detail only one
+calendar has goes into the story when no other contradicts it. **Only a real
+disagreement is attributed**, under one heading after the story, `## Where the
+calendars differ`: one paragraph per calendar, opening with its bold label —
+`**Greek (saint.gr)** —` — and saying only where it departs, Gaza against
+Patara, a ram's horn against a week of beatings. A calendar that agrees gets no
+line, and a life with nothing to disagree about has no heading. Words in the
+source's own language stay out of the prose, since the attestations and hymns
+carry them on the page; a couplet worth keeping is given in English. A source
+of one line gives a life of one line, said in the story's voice: "Nothing more
+is recorded of her: no city, no persecutor, and no year." *Verified by:*
+nothing yet — `tests/lives.test.mjs` sees none of this, nor paragraph length.
+
 **`related` and links in a life** — a saint named in a life gets a hyperlink
 `[Name](/saints/slug)` and a `related` row on the page whose life names them;
 the reverse is derived in `build-manifest.mjs` and never stored. **A dedication

@@ -1,6 +1,6 @@
 # Zacchaeus
 
-doxologia.ro's calendar names him and gives no life. The page for 20 April prints his line — «Sfântul Apostol Zaheu» — and his own page carries icons, places of pilgrimage and the appointed readings, but no Viață tab, no troparion and no notice of his life at all.
+Zacchaeus is the chief publican of Jericho in Luke's Gospel, the rich man too short to see Jesus over the crowd. doxologia.ro's calendar keeps him as an apostle on 20 April and gives no life: the page prints his line, «Sfântul Apostol Zaheu», the holy apostle Zacchaeus, and his own page carries icons, places of pilgrimage and the appointed readings, but no Viață tab, no troparion and no notice of his life at all.
 
 What stands in place of a life on that page is the Gospel it appoints, the passage from Luke in which he is first met: «Iată un bărbat, cu numele Zaheu, şi acesta era mai-marele vameşilor şi era bogat. Şi căuta să vadă cine este Iisus, dar nu putea de mulţime, pentru că era mic de statură» — a man named Zacchaeus, the chief of the publicans, and rich; and he sought to see who Jesus was, and could not for the crowd, because he was short of stature.
 

@@ -1,6 +1,6 @@
 # Alexander, companion of Cronion
 
-saint.gr's calendar for 30 Οκτωβρίου keeps «Άγιοι Αλέξανδρος, Κρονίων, Ιουλιανός, Μακάριος και άλλοι Δεκατρείς Μάρτυρες» — four named men and thirteen more. All of them were martyred in the years of the emperor Decius, in the year 250, at Alexandria, the page says, and it gives them no other circumstance: no trial, no governor, and nothing of who any of them was before.
+Alexander was one of seventeen martyrs of Alexandria — four named men, he, Cronion, Julian and Macarius, and thirteen more — put to death in the year 250, in the years of the emperor Decius. saint.gr keeps the company on 30 October and gives them no other circumstance: no trial, no governor, and nothing of who any of them was before.
 
 Alexander and [Cronion](/saints/cronion-companion-of-alexander) were the first two: they were put to death after hard torments, having boiling lime poured over them. The next two, [Julian](/saints/julian-companion-of-macarius) and [Macarius](/saints/macarius-companion-of-julian), were tortured just as inhumanly and beheaded at the end. Of the other thirteen martyrs, some were burned alive and some beheaded.
 

@@ -1,6 +1,6 @@
 # Michael Paknanas the Gardener
 
-saint.gr says that Michael Paknanas — the page gives the surname as Paknanas or Baknanas — was born at Athens of virtuous parents about the year 1750, and lived in the quarter of Vlassarou, which lay below the Acropolis on the ground that is now the Ancient Agora. Because his parents were poor he was left unlettered, and he became a gardener.
+Michael Paknanas — or Baknanas, as saint.gr also gives the surname — was born at Athens of virtuous parents about the year 1750, and lived in the quarter of Vlassarou, which lay below the Acropolis on the ground that is now the Ancient Agora. Because his parents were poor he was left unlettered, and he became a gardener.
 
 Coming back to Athens one day from a village where he had gone for work, he was seized by the Turkish guards and falsely accused of carrying gunpowder in secret for the Greek insurgents. He was brought before the judge, and protested at the injustice done him, but was condemned to death unless he would deny his faith and embrace Mohammedanism and so save his life. To the threats that kept coming, the page says, that pious and honourable Athenian answered in a haughty manner with the phrase that has stayed with him: «Δεν τουρκεύω» — I do not turn Turk.
 

@@ -1,6 +1,6 @@
 # Barbara (Yakovleva)
 
-The Православный церковный календарь of the Сретенский monastery keeps her with the grand duchess she served, in one line for 5 июля ст. ст.: «Прмцц. вел. кн. Елисаветы и инокини Варвары (1918).» — the venerable martyrs, the grand duchess Elizabeth and the nun Barbara. Her own reading says that where she came from and out of what sort of household nobody knows: «Откуда, и из какой среды пришла в обитель сестра Варвара — нам неизвестно.» It gives her surname, Яковлева, and says that those close to the house called her Варя.
+Barbara Yakovleva — Varya to those close to the house — was the nun who would not leave the grand duchess Elizabeth, and died with her in 1918. The Sretensky monastery's calendar keeps the two of them in one line on 5 July old style, as venerable martyrs. Where she came from, and out of what sort of household, nobody knows; her own reading says so in as many words.
 
 She was a cross-sister of the Martha and Mary house of mercy in Moscow and one of the first to follow its foundress into it, the cell-attendant of the superior and one of the sisters closest to her; and she was not lifted up by it, the reading says, but stayed gentle and within reach of everybody. Of her own will she went after her superior into suffering and death, fulfilling the Lord’s word that there is no greater love than to lay down one’s life for one’s friends.
 

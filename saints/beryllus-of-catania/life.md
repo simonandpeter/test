@@ -1,6 +1,6 @@
 # Beryllus of Catania
 
-saint.gr's calendar for 21 Μαρτίου keeps a bishop of Catania in Sicily. Beryllus came from Antioch of Syria, the page says, and was a disciple of the Apostle [Peter](/saints/peter-the-apostle), whose memory it puts on 29 Ιουνίου; when he went with him to the West he was ordained by him bishop of Catania. There he shepherded his flock in the best way and brought a good number to the Christian faith, and was counted worthy to work wonders as well.
+Beryllus came from Antioch of Syria and was a disciple of the Apostle [Peter](/saints/peter-the-apostle), saint.gr says; when he went with Peter to the West he was ordained by him bishop of Catania in Sicily. There he shepherded his flock in the best way and brought a good number to the Christian faith, and was counted worthy to work wonders as well.
 
 There was once a spring at Catania, the page goes on, which gave bitter water, and the saint by his prayer turned the bitter water sweet. A fanatical idolater who saw that wonder believed in Christ, and a good many others with him. Beryllus died in deep old age, and his relic was buried with honours at Catania, where to this day it pours out myrrh and heals the sicknesses of those who come to it in faith.
 

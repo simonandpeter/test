@@ -1,6 +1,6 @@
 # Gabriel of Egypt
 
-saint.gr's calendar for 18 October keeps two new martyrs of Egypt together, Gabriel and [Kyrmidoles](/saints/kyrmidoles-of-egypt), and gives each of them the years 1497 to 1522. Both were young, the page says, both very well educated, and both came of pious parents. They were slandered before Khaer Mek, the emir of Egypt, with the charge that they had thrown refuse and filth into a Turkish mosque.
+Gabriel and [Kyrmidoles](/saints/kyrmidoles-of-egypt) were two young new martyrs of Egypt, both very well educated and both of pious parents, and both, by saint.gr's reckoning, lived from 1497 to 1522; the calendar keeps them together on 18 October. They were slandered before Khaer Mek, the emir of Egypt, with the charge that they had thrown refuse and filth into a Turkish mosque.
 
 They were led bound to the governor's house, where they were asked to accept Islam so as to escape torture. Because they confessed Christ steadily instead, they were handed over to the judge; and there too they stayed unshaken in their faith, for all the flatteries, and underwent dreadful tortures. So both were martyred in the twenty-fifth year of their age: Kyrmidoles was put to death with knives and stones, Gabriel by beheading.
 

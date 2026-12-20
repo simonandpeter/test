@@ -1,6 +1,6 @@
 # Claudius of Laranda
 
-saint.gr's calendar for 30 Οκτωβρίου keeps «Άγιοι Αστέριος, Κλαύδιος, Νέων και Νεονίλλη τα αδέλφια» — four brothers and sisters by blood. They were of the city of Laranda, the page says, Isaurians by race, and they lived in the years of Diocletian and of Lysias, governor of Cilicia, about the year 288.
+Claudius, Asterius, Neon and Neonilla were four brothers and sisters by blood from the city of Laranda, Isaurians by race, who lived in the years of Diocletian, when Lysias was governor of Cilicia, about the year 288, and died for Christ together. saint.gr keeps the four of them in one line on 30 October.
 
 When their father died they fell into the clutches of a wicked stepmother who wanted to seize the property he had left them. The four would not let her take it; instead they used that money, with every readiness, to help the poor. To be revenged on them the stepmother denounced the four to Lysias, the governor of Cilicia, as Christians. They were arrested at once and cruelly tortured, but their minds did not change.
 

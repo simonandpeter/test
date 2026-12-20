@@ -1,6 +1,6 @@
 # Matthew (Aloin)
 
-days.pravoslavie.ru names him fourth of seven on one line for 12 ноября ст. ст. and prints no life for him; the Russian church calendar at azbyka.ru prints a long one. He was born on 1 August 1879 in the village of Stenkino not far from Ryazan, the son of a priest, Alexander Aloin. He finished the Ryazan theological seminary, was ordained deacon in 1899 and priest in 1909, and in 1929 was raised archpriest.
+Matthew Aloin was born on 1 August 1879 in the village of Stenkino not far from Ryazan, the son of a priest, Alexander Aloin. He finished the Ryazan theological seminary, was ordained deacon in 1899 and priest in 1909, and in 1929 was raised archpriest. days.pravoslavie.ru names him fourth of seven on one line for 12 November old style and prints no life for him; the Russian church calendar at azbyka.ru prints a long one.
 
 He served in one diocese after another: first in the Chernigov diocese, in the village of Лысые, and then, having transferred to the Ryazan diocese, in the villages of Хавертово and Поляны. The last years of his life he served in the churches of the Kolomna district of the Moscow region — the church of St Nicholas in the village of Погост Старки, and from 1936, shortly before his martyrdom, the Dormition church in the village of Мячково.
 

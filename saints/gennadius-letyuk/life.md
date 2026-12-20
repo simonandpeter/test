@@ -1,6 +1,6 @@
 # Gennadius (Letyuk)
 
-The calendar’s own line is the whole of what this folder records of him. The Сретенский monastery’s calendar for 5 декабря ст. ст. names him in the day’s last clause, standing between the archpriest of 1932 and the confessor of 1950: «Прмч. Геннадия (1941).» The rank is «прмч.», a venerable-martyr — a monastic put to death — and 1941 is the only year the calendar gives him.
+Gennadius (Letyuk) was a monk put to death in 1941, and a single line of the calendar is nearly all that is recorded of him. The Sretensky monastery’s calendar names him on 5 December old style, in the day’s last clause, between the archpriest of 1932 and the confessor of 1950, as a venerable-martyr — a monastic put to death — and 1941 is the only year it gives him.
 
 The name page behind his place gives the surname the line leaves out together with his monastic grade: «Геннадий (Летюк), иеромонах, сщмч.», a hieromonk. It also gives him a different rank word from the day line’s, «сщмч.», a hieromartyr: two readings of one death, a monk in orders put to death, and this folder follows the day line and records the other here rather than choosing between them.
 
