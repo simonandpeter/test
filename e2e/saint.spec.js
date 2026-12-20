@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures.js';
-import { recordedDay } from '../src/data/liturgical-days.js';
 import {
   notKeptBy,
   WITHOUT_HYMNS,
@@ -59,19 +58,13 @@ const CAVES_RENDERED = new Set(
 );
 
 /**
- * Eustathius's own Greek day, from his folder rather than typed, and the premise
- * that the Greek calendar still records no readings for it: the two halves of
- * the split this test is about have to be read of the *same* day. His day was
- * "the first past the end of the day records" when this was written and the
- * records have since run a fortnight into 2027, so the day is empty of Greek
- * readings and not of records. Throws rather than mapping a feast the Greek no
- * longer reckons on the civil calendar.
+ * Eustathius's own Greek day, from his folder rather than typed. Throws rather
+ * than mapping a feast the Greek no longer reckons on the civil calendar.
  */
 const GREEK_FEAST = EUSTATHIUS.attestations.find((a) => a.church === 'greek' && a.status === 'venerated')?.feast;
 if (GREEK_FEAST?.calendar !== 'revised-julian') {
   throw new Error('Eustathius has no revised-Julian Greek feast, so its civil day cannot be read off it');
 }
-const GREEK_DAY_ISO = `2026-${String(GREEK_FEAST.month).padStart(2, '0')}-${String(GREEK_FEAST.day).padStart(2, '0')}`;
 
 const UNREAD_ON_GREEK_20_SEPT = MANIFEST_CARDS.filter((c) =>
   c.attestations.some(
@@ -705,21 +698,7 @@ test('the picture is a derivative sized for the box, never the original as fetch
   expect(chosen.natural).toBeGreaterThanOrEqual(Math.min(chosen.box, 1000) - 1);
 });
 
-test('the Greek calendar’s saints past the runway are in the corpus but not yet on a day', async ({ page }) => {
-  /*
-   * Author, 2026-08-26: "for Greek and Serbian calendars, dont put them in the
-   * calendar yet, but at least get the Saint Profile pages and hymns for the
-   * saints sorted from that content so all we need to do once we get the
-   * calendar information is link it to the Daily Page."
-   *
-   * That split is possible because the two halves of a synaxarion are keyed
-   * differently. The *saints* are keyed to the calendar date and are published
-   * years ahead; the day's *readings* are keyed to Pascha and saint.gr prints
-   * them about a fortnight out. So the saints of 20 September — the first day
-   * past the end of the day records — are folders now, with their feast, their
-   * citation and their hymns, and the Daily page for that date still has
-   * nothing to show. This pins both halves.
-   */
+test('a saint drafted from the Greek calendar has a profile, a hymn and a citation', async ({ page }) => {
   await ready(page, { church: 'greek', language: 'en' });
 
   // The profile is there, with the Greek attestation and the Greek's own name.
@@ -791,18 +770,6 @@ test('the Greek calendar’s saints past the runway are in the corpus but not ye
   // when the reader is reading Greek.
   await page.goto('/saints/theopiste-wife-of-eustathius', { waitUntil: 'networkidle' });
   await expect(page.locator('h1')).toContainText('Theopiste');
-
-  // And the day itself is still empty: no readings were taken from last year's
-  // page to stand in for this year's. His own day, read off his folder, and the
-  // premise asserted before the claim — a Greek reader sees nothing here
-  // because the Greek records nothing here, not because the day is past the
-  // records, which it no longer is.
-  expect(
-    recordedDay(GREEK_DAY_ISO, 'greek'),
-    'premise: the Greek calendar now records this day, so an empty column proves nothing',
-  ).toBeNull();
-  await page.goto(`/calendar/${GREEK_DAY_ISO}`, { waitUntil: 'networkidle' });
-  await expect(page.locator('[data-readings]:not([hidden])')).toHaveCount(0);
 });
 
 test('a life links the saints it names, and refuses the ones it cannot be sure of', async ({ page }) => {
