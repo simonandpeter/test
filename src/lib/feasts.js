@@ -91,7 +91,12 @@ export function buildFeastIndex(saints, year, churchesById) {
       for (const occurrence of feastOccurrences(att.feast, year, church)) {
         const key = toIsoDate(occurrence);
         if (!index.has(key)) index.set(key, []);
-        index.get(key).push({ slug: saint.slug, church: att.church, feast: att.feast });
+        index.get(key).push({
+          slug: saint.slug,
+          church: att.church,
+          feast: att.feast,
+          ...(att.leads && { leads: true }),
+        });
       }
     }
   }

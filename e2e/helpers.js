@@ -411,18 +411,20 @@ const HYMNED_ON = (church, iso) => kept(church, iso).filter((s) => HYMNED.has(s)
  * every day of the year now has a folder in some calendar and the search threw.
  * The saints are therefore withheld by the test (`withoutSaintsOn`), exactly as
  * three other tests in `daily-panel.spec.js` already withhold them, and what is
- * chosen here is the pair the corpus cannot hand back: no great feast in any of
- * the four calendars, and a 2027 date, which is past the horizon the readings
- * are recorded to — past `RECORDS_REACH` itself, since the records now run a
- * fortnight into 2027.
+ * chosen here is the pair the corpus cannot hand back: no feast record in any
+ * of the four calendars, and a 2028 date, which is past every church's last
+ * recorded readings.
  *
  * `EMPTY_ISO` is the day to withhold on; `EMPTY` is its route. Throws rather
  * than returning a date of the wrong shape: a test that has lost its premise
  * must not pass.
  */
+/** No church has a feast card on this day. */
+const noFeastAnywhere = (iso) => CHURCH_IDS.every((c) => !fixedFeastOn(iso, c));
+
 export const EMPTY_ISO = (() => {
-  const iso = CIVIL_2026.map((d) => `2027${d.slice(4)}`).find(
-    (d) => d > RECORDS_REACH && CHURCH_IDS.every((c) => !greatFeast(d, c)),
+  const iso = CIVIL_2026.map((d) => `2028${d.slice(4)}`).find(
+    (d) => Object.values(RECORDS_REACH).every((last) => d > last) && noFeastAnywhere(d),
   );
   if (!iso) throw new Error('no day past the records is free of a great feast in every calendar');
   return iso;
@@ -451,12 +453,12 @@ export const EMPTY = `/calendar/${EMPTY_ISO}`;
  */
 export const dayOneChurchKeepsMade = (keeper) => {
   for (const iso of CIVIL_2026) {
-    // A great feast in any calendar is not this silence: `emptyDayNote` writes
-    // the feast's sentence instead, or the panel paints a feast hero. Every
+    // A feast in any calendar is not this silence: the panel paints a feast
+    // hero. Every
     // church is checked rather than two, because the feast the panel prints is
     // read through the reader's own calendar setting and 6 August is the
     // Transfiguration on one reckoning and 19 August on the other.
-    if (CHURCH_IDS.some((c) => greatFeast(iso, c))) continue;
+    if (!noFeastAnywhere(iso)) continue;
     // Kept by `keeper` and by nobody else that day, so withholding the rest
     // leaves the other three calendars empty rather than showing him again.
     const slug = kept(keeper, iso).find(
@@ -478,16 +480,7 @@ export const dayOneChurchKeepsMade = (keeper) => {
  * back with the route so the test can name the feast from `STRINGS` rather
  * than spell it twice.
  *
- * **`record` splits the two days this shape now makes** (2026-10-03). Eight of
- * the Great Feasts have a record of their own in `src/data/feasts-fixed.js`,
- * and on those days the feast *is* the day's subject: the panel paints a feast
- * hero and writes no note at all. The rest — the Meeting and the Exaltation
- * are the two of 2026 with no folders — still fall to `emptyDayNote`, whose
- * feast sentence is a note about the folders and not about the day. A caller
- * that does not say which it wants gets either, which is what every caller
- * before that commit meant.
- *
- * **`recorded` is the second split** (2026-10-03). The day records do not cover
+ * **`recorded` narrows it** (2026-10-03). The day records do not cover
  * the whole of 2026 — they begin partway through it — so the first great feast
  * without folders is months before the first recorded day, and a test that also
  * asserts the feast's own readings and hymns gets a day that has none. A caller
@@ -495,23 +488,19 @@ export const dayOneChurchKeepsMade = (keeper) => {
  * and gets either, which is what every caller before this meant.
  *
  * @param church the church whose calendar is read
- * @param record `true` for a day one of the eight covers, `false` for one it
- *   does not, omitted for either
  * @param recorded `true` to restrict to a day the records reach, omitted for any
  * @returns `{ route, iso, key, feast }`, `key` being `greatFeast`'s own and
- *   `feast` the fixed record where there is one
+ *   `feast` the record the panel paints
  */
-export const feastWithoutFolders = (church, { record, recorded } = {}) => {
+export const feastWithoutFolders = (church, { recorded } = {}) => {
   const iso = CIVIL_2026.find(
     (d) => greatFeast(d, church)
       && kept(church, d).length === 0
-      && (record === undefined || !!fixedFeastOn(d, church) === record)
       && (recorded === undefined || !!recordedDay(d, church) === recorded),
   );
   if (!iso) {
     throw new Error(
       `no great feast of 2026 in the ${church} calendar is without folders`
-        + (record === undefined ? '' : ` and ${record ? 'with' : 'without'} a record of its own`)
         + (recorded === undefined ? '' : ` and ${recorded ? 'inside' : 'outside'} the day records`),
     );
   }
@@ -550,7 +539,7 @@ export const dayOneElsewhereMade = (church, spare) => {
   // January in the Russian, which is exactly how this was found.
   const alsoOn = new Set(spare ? CHURCH_IDS.flatMap((c) => kept(c, spare)) : []);
   for (const iso of CIVIL_2026) {
-    if (CHURCH_IDS.some((c) => greatFeast(iso, c))) continue;
+    if (!noFeastAnywhere(iso)) continue;
     const mine = new Set(kept(church, iso));
     const slug = CHURCH_IDS.flatMap((c) => kept(c, iso)).find((s) => !alsoOn.has(s) && !mine.has(s));
     if (slug) return { route: `/calendar/${iso}`, iso, slug };
@@ -603,13 +592,13 @@ export async function withoutSaintsOn(page, ...isos) {
  * A day of a year past the readings' horizon where `church` keeps saints and
  * none of them carries a hymn: what the corpus not reaching a day looks like
  * now that the Romanian year is complete and the Greek wave is filling the
- * rest. The date is 2027 so the day's own readings are still past every
+ * rest. The date is 2028 so the day's own readings are still past every
  * source's end.
  */
 export const dayWithoutHymns = (church) => {
   const iso = CIVIL_2026.find((d) => kept(church, d).length > 0 && HYMNED_ON(church, d).length === 0);
   if (!iso) throw new Error(`every day ${church} keeps has a hymn on it`);
-  return `/calendar/2027${iso.slice(4)}`;
+  return `/calendar/2028${iso.slice(4)}`;
 };
 
 /**
@@ -666,7 +655,7 @@ const BY_SLUG = new Map(CARDS.map((s) => [s.slug, s]));
  */
 export const dayOneSaint = (church) => {
   const iso = CIVIL_2026.find(
-    (d) => kept(church, d).length === 1 && CHURCH_IDS.every((c) => !greatFeast(d, c)),
+    (d) => kept(church, d).length === 1 && noFeastAnywhere(d),
   );
   if (!iso) throw new Error(`no civil day of 2026 has exactly one ${church} saint and no great feast in any calendar`);
   return { route: `/calendar/${iso}`, iso, name: saintName(cardOf(kept(church, iso)[0])) };
@@ -914,11 +903,9 @@ export const INDEX = '/saints';
 export const phone = (page) => page.setViewportSize({ width: 360, height: 780 });
 
 /**
- * The complement. Below 1024 px `lib/church.js` reckons every day Gregorian
- * whatever church is chosen (author, 2026-09-12), so a test asserting what a
- * church's *own* calendar prints for a date must stand above that line — at
- * 360 px it is asserting the other calendar's answer and will read a fast,
- * a feast or a tone that belongs to a different day.
+ * The complement. Below 1024 px every date is printed in the civil calendar
+ * and the stored reckoning is not read, so a test about a date in a church's
+ * own calendar, or about the chooser, must stand above that line.
  */
 export const desk = (page) => page.setViewportSize({ width: 1280, height: 900 });
 

@@ -84,6 +84,7 @@ export const ro = {
     fromTheLife: 'Din viața sa',
     emptyDay: 'Pentru această zi nu sunt încă pomeniri înregistrate. Corpusul crește dosar cu dosar, iar o zi goală e o lipsă în sursele noastre, nu o afirmație despre calendar. Încearcă o zi vecină sau sfinții înșiși.',
     beyondRecords: 'Citirile și cântările sunt consemnate până la {until}, iar ziua aceasta este după. Ce stă mai sus - postul, glasul și săptămâna - se calculează și este valabil pentru orice dată.',
+    noReadings: 'Pentru această zi nu este consemnat aici niciun Apostol și nicio Evanghelie.',
     dayWithoutSaints: 'Citirile și cântările de mai jos sunt ale acestei zile, luate din calendar. Sfinții ei nu au încă dosare - corpusul ajunge deocamdată la {reach} și crește dosar cu dosar. Nimic de aici nu spune că ziua ar fi goală.',
     heroIn: 'Calendarul: {church}',
     densityLabel: '{count} pomeniri',
@@ -196,6 +197,7 @@ export const ro = {
       bible: 'traducerea Cornilescu la Bible Gateway',
       epistle: 'Apostol',
       gospel: 'Evanghelie',
+      prophecy: 'Vechiul Testament',
     },
     alsoCommemorated: 'Se mai pomenesc',
     alsoToday: 'Tot astăzi',
@@ -211,9 +213,6 @@ export const ro = {
     },
     silence: {
       none: 'Nimic în calendarul ales ({church}) astăzi.',
-      feast: 'Astăzi este {feast} în calendarul ales ({church}).',
-      feastRecords: 'Citirile și cântările de mai jos sunt ale praznicului.',
-      feastNoSaints: 'Niciun sfânt al zilei nu are încă dosar aici.',
       elsewhereOne:
         'O pomenire cade azi în calendarul altei biserici - schimbă calendarul ' +
         'din antet ca să o vezi.',

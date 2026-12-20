@@ -715,14 +715,10 @@ intentional.
   day being read, the same whole month name. What differs is a cell's padding
   and gap (2 px against the desk's 1) and the height of a step (32 px against
   24), because a thumb is not a pointer.
-- **A phone is Gregorian throughout, fasts included** (`lib/church.js`
-  `calendarFor`): below 1024 px the chosen reckoning is not read, so an Old
-  Calendar reader is shown the Dormition Fast on 1–14 August where the desk
-  shows them 14–27. One branch to reverse if it ever reads wrong.
-
-  **A test that asserts a church's own calendar therefore has to stand above
-  1024 px**, through `desk()` in `e2e/helpers.js`. Twelve do. Re-dating one to
-  make it pass at 360 would be asserting the bug.
+- **A phone prints civil dates and keeps the church's own fasts and feasts**
+  (`lib/church.js`): below 1024 px the chosen reckoning is not read, so every
+  date is the one on the phone's clock, while a Russian or Serbian reader still
+  has the Nativity on 7 January and the Dormition Fast on 14–27 August.
 - The day turns by swiping anywhere on the page (`touch-action: pan-y` on `.cal`,
   dragged by `onGrainDrag`), so there are no day steppers beside the date.
 - **There is one hero and it is the page's own choice**: no row is a choosing
@@ -765,10 +761,12 @@ The two widths are free to diverge except here.
   `@media (min-width: 1024px)` and nowhere else. Nothing is rendered twice and
   no phone rule is touched.
 - **A feast of the Lord, of the Theotokos or of the angels leads the day over
-  every saint of it, and is not clickable.** Eight fixed feasts are records in
+  every saint of it, and is not clickable.** The fixed feasts, and Pascha with the
+  days counted from it, are records in
   `src/data/feasts-fixed.js` rather than folders in `saints/`, because the
   corpus holds persons: `lib/fixed-feasts.js` resolves each one onto the civil
-  day its church keeps it and ranks it above `pickHero`'s answer, and
+  day its church keeps it - a movable one by that church's computus, and it
+  wins a day it shares with a fixed one - and ranks it above `pickHero`'s answer, and
   `daily/panel.js` prints it as the hero with the saint hero's own classes and
   no anchor — no link, no *continue reading*, no route. Nothing in that file
   reaches the manifest, so no count of saints and no row of the All Saints
@@ -785,10 +783,13 @@ The two widths are free to diverge except here.
   reading* on either width, and the credit under the picture is the one link a
   feast article carries, which leaves the site.
 
-  **A Great Feast with no record of its own is a different day.** Only eight
-  have records; the Meeting and the Exaltation are the two of 2026 that do not,
-  and on those `emptyDayNote`'s feast sentence still speaks - a note about the
-  folders, not about the day. That branch stays and is tested.
+  **Every Great Feast `lib/liturgy.js` names has a record**, held by a test, so
+  `emptyDayNote` never has a feast to speak for.
+- **Each church's readings stop where its own source stops, and the page says
+  which day.** Past that day the note names it; inside it, a day with nothing
+  recorded says only that - the Romanian calendar prints no readings on a
+  weekday of Lent. `data/liturgical-days.js` holds the days transcribed whole
+  and `data/readings-table.js` the readings after them, with their sources.
 - **The tokens.** No raw colour, duration, easing, type size or spacing value in
   `calendar.css`.
 - **The derived card box**, per §3's materials rule, with the hero as its one
@@ -832,7 +833,7 @@ independent by construction, but it is a read of each block, never a sweep.
 
 | px | what turns |
 | --- | --- |
-| 1024 | **the layout break** — one column ↔ four, page scroll surrendered, two grains and a toggle ↔ the month alone, Gregorian ↔ the chosen reckoning, one hero ↔ a shelf to choose from |
+| 1024 | **the layout break** — one column ↔ four, page scroll surrendered, two grains and a toggle ↔ the month alone, civil dates ↔ the chosen reckoning, one hero ↔ a shelf to choose from |
 | 900 | the full-screen calendar's body |
 | 760 | the hero's lede and its *more* control |
 | 700 | the full-screen calendar's weekday names |
@@ -1416,13 +1417,11 @@ route is the only edit the split will need on this page.
 **Nothing ships until all four calendars are filled** (author, 4 October
 2026). `scripts/ship-gate-days.mjs` is the gate's own instrument and the only
 number anyone should quote, because a day is covered by *either* a venerated
-attestation carrying a feast day or one of the eight records in
-`data/feasts-fixed.js` - those eight cannot be saint folders, their subject is
+attestation carrying a feast day or one of the fixed records in
+`data/feasts-fixed.js` - those cannot be saint folders, their subject is
 not a person who lived on earth, and `lib/fixed-feasts.js` makes the feast lead
-its day over any saint of it. A count taken from `saints/` alone reports the
-Nativity, Theophany, Annunciation, Transfiguration, Dormition, the Theotokos's
-Nativity and Entry and the Synaxis of the Archangels as empty days, which is
-how the first figures written here came to be wrong by eight.
+its day over any saint of it. A count taken from `saints/` alone reports those
+days as empty.
 
 Measured on the evening of 4 October, after the first corpus batches:
 

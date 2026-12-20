@@ -233,6 +233,11 @@ Russian row moves the saint a fortnight and nothing downstream complains.
 calendar is not that church's default unless the feast carries a `note` saying
 why.
 
+**`leads`** (on an attestation): `true` where the day belongs to this saint in
+this church, as 6 December belongs to Nicholas. The Daily page opens on them
+ahead of any saint with a hymn or a picture. One saint to a church's day, and
+only where nobody would dispute it.
+
 **`rank`** (on an attestation) — the typikon rank of the service, where the
 source states it. The Russian calendar prints it as an icon whose `alt` names
 it; the Romanian marks its top rank with a cross. Sourced or absent.

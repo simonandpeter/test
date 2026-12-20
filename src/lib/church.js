@@ -51,9 +51,7 @@ export const hasChosen = () => storedChurch() !== null;
  *
  * Russian where the browser says nothing useful, and that is a corpus fact
  * rather than a preference: 426 of the 742 folders stand in the Russian
- * calendar against 365 Greek, 127 Romanian and 129 Serbian, and its day
- * records run furthest — to 13 January 2027, where the Greek and Serbian stop
- * on 19 September. It is the calendar that has the most to show.
+ * calendar against 365 Greek, 127 Romanian and 129 Serbian.
  */
 const BY_LANGUAGE = { ro: 'romanian', ru: 'russian', el: 'greek', sr: 'serbian' };
 
@@ -159,46 +157,23 @@ export function storedReckoning() {
 }
 
 /**
- * The reckoning in force for a church: the reader's own, or the registry's —
- * **unless the window is under 1024 px, where it is Gregorian and nothing
- * else** (author, 2026-09-12).
+ * The calendar a church's fasts and Great Feasts are counted in: the reader's
+ * chosen reckoning where there is a chooser to change it back with, which is
+ * at 1024 px and up, and the church's own otherwise.
  *
- * The chooser has been the desktop's since it was built ("have the ability
- * only on desktop to click on this"), and the old page answered that by
- * hiding the control and leaving the church's own reckoning in force: a
- * Russian reader was shown 30 August on a phone with no way to ask for the
- * date their phone's own clock agrees with. This is the stronger rule the
- * author gave — below the line the choice is not merely unavailable, it is
- * *made*, and made the civil way.
- *
- * **Here rather than in `reckoningInForce` alone, because the two must not
- * part company.** `lib/liturgy.js` reads this for the fast and the Great
- * Feast; the sidebar's heading, month grid and full-screen calendar read
- * `reckoningInForce`. Fixing only the second would name one reckoning over a
- * fast counted by another, which is the exact defect `reckoningInForce` was
- * written to close on 2026-09-05 — reopened at 360 px. So a phone is
- * Gregorian throughout: the date it prints, the month it colours and the days
- * it calls a fast are one calendar.
+ * A phone prints civil dates (`reckoningInForce`) and still counts by the
+ * church. Counting by the printed date instead put the Nativity on 25 December
+ * for the churches that keep it on 7 January.
  */
 export const calendarFor = (churchId) =>
-  (isWide() ? storedReckoning() ?? CHURCHES_BY_ID[churchId]?.default_calendar : 'gregorian') ?? 'julian';
+  (isWide() ? storedReckoning() : null) ?? CHURCHES_BY_ID[churchId]?.default_calendar ?? 'julian';
 
 /**
- * `calendarFor(currentChurch())` — the one answer every view that names a
- * reckoning now reads, in place of each keeping its own `storedReckoning()
- * ?? 'gregorian'` (2026-09-05, the fix recorded on `RECKONINGS` above).
- * `calendarFor` already governed the fast correctly on "Follow my church" —
- * a Russian reader was already shown the Julian Great Feasts with nothing
- * chosen, `calendarFor`'s own reason for existing apart from the plain
- * stored value — but the button's own word, the heading's numerals and the
- * grid's own month all read a *different*, unconditional `'gregorian'`
- * fallback, so the page routinely named itself "Gregorian" while quietly
- * reading its fast by Julian underneath. One function now answers both
- * questions the same way; `dateIn`/`reckonedHeading` already treat
- * `'gregorian'` as identity, so nothing downstream has to branch on whether
- * a reckoning is "really" in force.
+ * The calendar dates are *printed* in: the one the day is counted by at
+ * 1024 px and up, and the civil one below it (author, 2026-09-12), where a
+ * date has to agree with the phone's own clock.
  */
-export const reckoningInForce = () => calendarFor(currentChurch());
+export const reckoningInForce = () => (isWide() ? calendarFor(currentChurch()) : 'gregorian');
 
 /**
  * **`churchDayFor` is gone (author, 2026-09-04, reversing the 2026-09-02

@@ -43,12 +43,16 @@
  * through Bible Gateway in the reader's own version — so a gap is a blemish
  * and never a break.
  *
- * No Old Testament book is cited by any day recorded so far, which is worth
- * knowing before one is added: greekbible.com carries the New Testament only,
- * and an Old Testament entry would need `greek: null` and a fallback rather
- * than a slug that returns the site's index.
+ * greekbible.com carries the New Testament only, so an Old Testament book has
+ * `greek: null` and its Greek link goes to wordproject.org's Greek text. The
+ * five here are the Lenten weekday readings.
  */
 const BOOKS = {
+  Genesis: { n: 1, greek: null, ro: 'Facerea', ru: 'Бытие', el: 'Γένεσις', sr: 'Постање' },
+  Proverbs: { n: 20, greek: null, ro: 'Pilde', ru: 'Притчи', el: 'Παροιμίαι', sr: 'Приче Соломонове' },
+  Isaiah: { n: 23, greek: null, ro: 'Isaia', ru: 'Исаия', el: 'Ησαΐας', sr: 'Исаија' },
+  Joel: { n: 29, greek: null, ro: 'Ioil', ru: 'Иоиль', el: 'Ιωήλ', sr: 'Јоил' },
+  Zechariah: { n: 38, greek: null, ro: 'Zaharia', ru: 'Захария', el: 'Ζαχαρίας', sr: 'Захарија' },
   Matthew: { n: 40, greek: 'matthew', ro: 'Matei', ru: 'Матфея', el: 'Ματθαίον', sr: 'Матеј' },
   Mark: { n: 41, greek: 'mark', ro: 'Marcu', ru: 'Марка', el: 'Μάρκον', sr: 'Марко' },
   Luke: { n: 42, greek: 'luke', ro: 'Luca', ru: 'Луки', el: 'Λουκάν', sr: 'Лука' },
@@ -70,7 +74,11 @@ const BOOKS = {
   Hebrews: { n: 58, greek: 'hebrews', ro: 'Evrei', ru: 'Евреям', el: 'Εβραίους', sr: 'Јеврејима' },
   James: { n: 59, greek: 'james', ro: 'Iacov', ru: 'Иакова', el: 'Ιακώβου', sr: 'Јаковљева' },
   '1 Peter': { n: 60, greek: '1-peter', ro: '1 Petru', ru: '1 Петра', el: 'Α΄ Πέτρου', sr: '1. Петрова' },
+  '2 Peter': { n: 61, greek: '2-peter', ro: '2 Petru', ru: '2 Петра', el: 'Β΄ Πέτρου', sr: '2. Петрова' },
   '1 John': { n: 62, greek: '1-john', ro: '1 Ioan', ru: '1 Иоанна', el: 'Α΄ Ιωάννου', sr: '1. Јованова' },
+  '2 John': { n: 63, greek: '2-john', ro: '2 Ioan', ru: '2 Иоанна', el: 'Β΄ Ιωάννου', sr: '2. Јованова' },
+  '3 John': { n: 64, greek: '3-john', ro: '3 Ioan', ru: '3 Иоанна', el: 'Γ΄ Ιωάννου', sr: '3. Јованова' },
+  Jude: { n: 65, greek: 'jude', ro: 'Iuda', ru: 'Иуды', el: 'Ιούδα', sr: 'Јудина' },
 };
 
 const GATEWAY = { en: 'NKJV', ru: 'RUSV', ro: 'RMNN' };
@@ -101,8 +109,12 @@ export function refInLanguage(ref, language) {
 export function bibleUrl(ref, language) {
   const { book, chapter, entry } = parseRef(ref);
   if (book && entry && chapter) {
-    if (language === 'el') return `https://www.greekbible.com/${entry.greek}/${chapter}/`;
-    if (language === 'sr') return `https://www.wordproject.org/bibles/sr/${entry.n}/${chapter}.htm`;
+    if (language === 'el') {
+      return entry.greek
+        ? `https://www.greekbible.com/${entry.greek}/${chapter}/`
+        : `https://www.wordproject.org/bibles/gk/${String(entry.n).padStart(2, '0')}/${chapter}.htm`;
+    }
+    if (language === 'sr') return `https://www.wordproject.org/bibles/sr/${String(entry.n).padStart(2, '0')}/${chapter}.htm`;
   }
   const version = GATEWAY[language] ?? GATEWAY.en;
   return `https://www.biblegateway.com/passage/?search=${encodeURIComponent(ref)}&version=${version}`;

@@ -587,6 +587,7 @@ function toCard(saint, dir) {
         church: a.church,
         status: a.status,
         ...(a.feast ? { feast: a.feast } : {}),
+        ...(a.leads ? { leads: true } : {}),
         ...(a.titles?.length ? { titles: a.titles } : {}),
       })),
     locations,

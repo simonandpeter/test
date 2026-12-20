@@ -95,11 +95,15 @@ export function weekOf(iso) {
 /**
  * The saint the day opens on. Deterministic from the date and the day's
  * entries — the same day shows every visitor the same hero, so a shared link
- * is a shared page. Prefers saints that carry an image, silently.
+ * is a shared page. A saint whose
+ * attestation says they lead the day does; the rest is chosen by what the
+ * corpus holds.
  */
 export function pickHero(iso, entries, bySlug, churchId = null) {
   const slugs = [...new Set(entries.map((e) => e.slug))].sort();
   if (slugs.length === 0) return null;
+  const lead = entries.find((e) => e.leads && e.church === churchId);
+  if (lead) return lead.slug;
   // The saint the chosen church sings for that day — one with that church's
   // hymns recorded — is the day's principal commemoration in that church, and
   // stands as the hero before any image does (author, 2026-08-22); then the

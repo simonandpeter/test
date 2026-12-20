@@ -51,6 +51,7 @@
         "calendar": "julian",
         "note": "The translation of his relics to St Petersburg (1724), kept on 30 August; his repose is kept on 23 November (Julian)."
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 30 августа ст. ст. — «Перенесение мощей блгв. кн. Александра Невского (1724)»",
         "url": "https://days.pravoslavie.ru/Days/20260830.html",

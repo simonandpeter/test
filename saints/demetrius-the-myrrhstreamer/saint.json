@@ -52,6 +52,7 @@
         "month": 10,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 26 октября ст. ст. — «Вмч. Димитрия Солунского (ок. 306).»",
         "url": "https://days.pravoslavie.ru/Days/20261026.html",
@@ -66,6 +67,7 @@
         "month": 10,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "doxologia.ro, calendarul pentru 26 octombrie — «Sfântul Mare Mucenic Dimitrie, Izvorâtorul de mir»",
         "url": "https://doxologia.ro/26-octombrie",
@@ -81,6 +83,7 @@
         "month": 10,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 26ης Οκτωβρίου — «Άγιος Δημήτριος ο Μυροβλύτης»",
         "url": "https://www.saint.gr/10/26/index.aspx",
@@ -96,6 +99,7 @@
         "month": 10,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 08.11.2025 (26. октобар ст. ст.) — „Св. вел. муч. Димитрије.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2025-11-08&prolog=1",

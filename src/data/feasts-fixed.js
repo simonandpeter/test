@@ -1,9 +1,9 @@
 /**
- * The fixed feasts the corpus cannot hold.
+ * The feasts the corpus cannot hold.
  *
  * `saints/` is a register of *persons*: a folder is a slug, a life, a set of
  * attestations and a name in five languages, and the Daily page's hero is one
- * of those folders. Eight civil days therefore printed nothing, or printed the
+ * of those folders. On some days that printed nothing, or printed the
  * wrong subject, because the day's principal commemoration is not a person —
  * it is a feast of the Lord, of the Theotokos or of the bodiless powers. No
  * amount of saint-shaped data can carry one, and a folder invented to carry it
@@ -27,19 +27,19 @@
  * exactly as a saint's attestation is (`lib/feasts.js` converts both): Greek
  * and Romanian keep these on the revised-Julian reckoning, Russian and Serbian
  * on the Julian, which is why the Nativity stands on the civil 25 December for
- * two churches and on the civil 7 January for the other two. Nothing
- * pre-converted is stored.
+ * two churches and on the civil 7 January for the other two. Pascha and the
+ * days counted from it are stored as an offset in days, and each church's own
+ * computus dates them. Nothing pre-converted is stored.
  *
  * The titles are the same words `STRINGS.calendar.feasts.names` prints in the
  * Great Feast chip, carried here as well on purpose: the chip's words belong to
  * the reader's language pack and are keyed by `lib/liturgy.js`'s own table,
- * which has nine keys and not these eight — it includes the Exaltation and the
- * Meeting, whose days already have saints, and excludes the Synaxis of the
- * Archangels, which is not a Great Feast. A record that owns its title does not
- * have to agree with that table about what a Great Feast is.
+ * which excludes the Synaxis of the Archangels, not being a Great Feast, and
+ * every movable day. A record that owns its title does not have to agree with
+ * that table about what a Great Feast is.
  */
 
-/** Every church keeps all eight; only the reckoning differs. */
+/** Every church keeps them all; only the reckoning differs. */
 const inAllChurches = (day, month) => [
   { church: 'greek', feast: { day, month, calendar: 'revised-julian' } },
   { church: 'romanian', feast: { day, month, calendar: 'revised-julian' } },
@@ -47,6 +47,14 @@ const inAllChurches = (day, month) => [
   { church: 'serbian', feast: { day, month, calendar: 'julian' } },
 ];
 
+/** Days from Pascha: negative is before it. */
+const fromPascha = (offset) =>
+  ['greek', 'romanian', 'russian', 'serbian'].map((church) => ({
+    church,
+    feast: { calendar: 'paschal', offset },
+  }));
+
+/** Kept on the same menologion date every year. */
 export const FIXED_FEASTS = [
   {
     id: 'theophany',
@@ -65,6 +73,25 @@ export const FIXED_FEASTS = [
       meta: 'feasts/theophany/icon.meta.json',
       w: 1000,
       h: 1500,
+    },
+  },
+  {
+    id: 'meeting-of-the-lord',
+    title: {
+      en: 'The Meeting of the Lord',
+      el: 'Η Υπαπαντή του Κυρίου',
+      ro: 'Întâmpinarea Domnului',
+      ru: 'Сретение Господне',
+      sr: 'Сретење Господње',
+    },
+    lede:
+      'Forty days after his birth, Mary and Joseph bring Christ to the temple in Jerusalem, as the law of Moses asked for a firstborn son. An old man named Simeon is waiting there: he had been promised that he would not die before he saw the Messiah. He takes the child in his arms and thanks God. His words, "Now lettest thou thy servant depart in peace", are part of every Vespers.',
+    observance: inAllChurches(2, 2),
+    image: {
+      file: 'feasts/meeting-of-the-lord/icon.jpg',
+      meta: 'feasts/meeting-of-the-lord/icon.meta.json',
+      w: 1000,
+      h: 1320,
     },
   },
   {
@@ -144,6 +171,25 @@ export const FIXED_FEASTS = [
     },
   },
   {
+    id: 'exaltation-of-the-cross',
+    title: {
+      en: 'The Exaltation of the Cross',
+      el: 'Η Ύψωσις του Τιμίου Σταυρού',
+      ro: 'Înălțarea Sfintei Cruci',
+      ru: 'Воздвижение Креста Господня',
+      sr: 'Воздвижење Часног Крста',
+    },
+    lede:
+      'The Cross on which Christ died was found in Jerusalem in the fourth century, by tradition by the empress Helena, and lifted up so that the whole crowd could see it. It was lifted up again in the seventh century, when the emperor Heraclius brought it back from Persia. In church the priest raises a cross to each of the four directions while the people sing "Lord, have mercy". The day is a strict fast, because it is also a day of the Crucifixion.',
+    observance: inAllChurches(14, 9),
+    image: {
+      file: 'feasts/exaltation-of-the-cross/icon.jpg',
+      meta: 'feasts/exaltation-of-the-cross/icon.meta.json',
+      w: 810,
+      h: 1077,
+    },
+  },
+  {
     id: 'synaxis-of-the-archangels',
     title: {
       en: 'The Synaxis of the Archangels Michael and Gabriel',
@@ -198,6 +244,143 @@ export const FIXED_FEASTS = [
       meta: 'feasts/nativity-of-christ/icon.meta.json',
       w: 1000,
       h: 1440,
+    },
+  },
+];
+
+/** Pascha and the days counted from it. */
+export const MOVABLE_FEASTS = [
+  {
+    id: 'palm-sunday',
+    title: {
+      en: 'Palm Sunday, the Entry into Jerusalem',
+      el: 'Η Κυριακή των Βαΐων',
+      ro: 'Duminica Floriilor - Intrarea Domnului în Ierusalim',
+      ru: 'Вход Господень в Иерусалим',
+      sr: 'Цвети - Улазак Господњи у Јерусалим',
+    },
+    lede:
+      'Christ rides into Jerusalem on a donkey. The crowd lays clothes and branches on the road and shouts "Hosanna", and before the week is over he is crucified. People bring palms to church, or willow in the countries where palms do not grow. Holy Week begins this evening.',
+    observance: fromPascha(-7),
+    image: {
+      file: 'feasts/palm-sunday/icon.jpg',
+      meta: 'feasts/palm-sunday/icon.meta.json',
+      w: 1000,
+      h: 1257,
+    },
+  },
+  {
+    id: 'great-thursday',
+    title: {
+      en: 'Great and Holy Thursday',
+      el: 'Η Μεγάλη Πέμπτη',
+      ro: 'Joia Mare',
+      ru: 'Великий Четверг',
+      sr: 'Велики четвртак',
+    },
+    lede:
+      'On the night before he dies, Christ washes his disciples’ feet and eats a last supper with them. He gives them bread and wine as his body and his blood, and every Liturgy does again what he did at that table. Judas hands him over the same night. In the evening the church reads twelve passages from the Gospels, which tell the whole story of his suffering.',
+    observance: fromPascha(-3),
+    image: {
+      file: 'feasts/great-thursday/icon.jpg',
+      meta: 'feasts/great-thursday/icon.meta.json',
+      w: 1000,
+      h: 1344,
+    },
+  },
+  {
+    id: 'great-friday',
+    title: {
+      en: 'Great and Holy Friday',
+      el: 'Η Μεγάλη Παρασκευή',
+      ro: 'Vinerea Mare',
+      ru: 'Великая Пятница',
+      sr: 'Велики петак',
+    },
+    lede:
+      'Christ is crucified outside Jerusalem and dies in the middle of the afternoon. It is the strictest fast of the year, and the Liturgy is not normally served. In the afternoon a cloth showing his body is carried out and laid in the middle of the church, and people come to kiss it as they would at a burial.',
+    observance: fromPascha(-2),
+    image: {
+      file: 'feasts/great-friday/icon.jpg',
+      meta: 'feasts/great-friday/icon.meta.json',
+      w: 1000,
+      h: 1255,
+    },
+  },
+  {
+    id: 'great-saturday',
+    title: {
+      en: 'Great and Holy Saturday',
+      el: 'Το Μέγα Σάββατο',
+      ro: 'Sâmbăta Mare',
+      ru: 'Великая Суббота',
+      sr: 'Велика субота',
+    },
+    lede:
+      'Christ’s body lies in the tomb, and the Church keeps watch beside it. She also sings of what nobody could see: that he has gone down among the dead to set them free. The Gospel of the empty tomb is already read at the Liturgy of this day, hours before the night service of Pascha begins.',
+    observance: fromPascha(-1),
+    image: {
+      file: 'feasts/great-saturday/icon.jpg',
+      meta: 'feasts/great-saturday/icon.meta.json',
+      w: 1000,
+      h: 1271,
+    },
+  },
+  {
+    id: 'pascha',
+    title: {
+      en: 'Pascha, the Resurrection of Christ',
+      el: 'Πάσχα - η Ανάσταση του Κυρίου',
+      ro: 'Sfintele Paști - Învierea Domnului',
+      ru: 'Пасха - Воскресение Христово',
+      sr: 'Васкрс - Васкрсење Христово',
+    },
+    lede:
+      'Christ rises from the dead on the third day after he was crucified. It is the greatest feast of the year, and the dates of Lent, the Ascension and Pentecost are all counted from it. The icon shows him among the dead: he stands on the broken gates of hell and pulls Adam and Eve up out of their graves. The service begins in the dark of the night, and for forty days people greet each other with "Christ is risen" and answer "Truly he is risen".',
+    observance: fromPascha(0),
+    image: {
+      file: 'feasts/pascha/icon.jpg',
+      meta: 'feasts/pascha/icon.meta.json',
+      w: 1000,
+      h: 1328,
+    },
+  },
+  {
+    id: 'ascension',
+    title: {
+      en: 'The Ascension of the Lord',
+      el: 'Η Ανάληψη του Κυρίου',
+      ro: 'Înălțarea Domnului',
+      ru: 'Вознесение Господне',
+      sr: 'Вазнесење Господње',
+    },
+    lede:
+      'On the fortieth day of Pascha, Christ leads his disciples out to the Mount of Olives, blesses them and is taken up into heaven. Two angels tell them that he will come back in the same way. He does not leave his human body behind him: the feast is kept because a human being now sits at the right hand of God. It always falls on a Thursday.',
+    observance: fromPascha(39),
+    image: {
+      file: 'feasts/ascension/icon.jpg',
+      meta: 'feasts/ascension/icon.meta.json',
+      w: 1000,
+      h: 1217,
+    },
+  },
+  {
+    id: 'pentecost',
+    title: {
+      en: 'Pentecost',
+      el: 'Η Πεντηκοστή',
+      ro: 'Pogorârea Sfântului Duh - Rusaliile',
+      ru: 'Пятидесятница - День Святой Троицы',
+      sr: 'Педесетница - Духови',
+    },
+    lede:
+      'On the fiftieth day of Pascha the Holy Spirit comes down on the apostles in Jerusalem, with a sound like a strong wind and with tongues of fire. They begin to speak, and people from many countries each hear them in their own language. About three thousand are baptised that day. In the evening the people kneel in church to pray, for the first time since Pascha.',
+    observance: fromPascha(49),
+    image: {
+      file: 'feasts/pentecost/icon.jpg',
+      meta: 'feasts/pentecost/icon.meta.json',
+      w: 1000,
+      h: 1183,
     },
   },
 ];

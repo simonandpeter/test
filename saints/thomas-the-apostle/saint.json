@@ -47,6 +47,7 @@
         "calendar": "julian",
         "note": "His name page lists three other days: «6 апреля (Воспоминание уверения апостола Фомы)», the remembrance of his own doubting and confession, «20 июня», and «30 июня (12 ап.)», the synaxis of the Twelve. One row per church is the schema, so the other three days are recorded here and he does not render on them."
       },
+      "leads": true,
       "source": {
         "text": "days.pravoslavie.ru, 6 октября ст. ст. — «Апостола Фомы (I).»",
         "url": "https://days.pravoslavie.ru/Days/20261006.html",
@@ -64,6 +65,7 @@
         "calendar": "revised-julian",
         "note": "doxologia.ro also names him in «Soborul Sfinților 12 Apostoli» on 30 iunie, the Synaxis of the Twelve Apostles, whose life calls him «Sfântul Apostol Toma, care s-a numit și „geamăn”» (read 24 September 2026). One row per church is the schema, so the second day is recorded here and he does not render on it."
       },
+      "leads": true,
       "source": {
         "text": "doxologia.ro, 6 octombrie — „Sfântul Apostol Toma”",
         "url": "https://doxologia.ro/6-octombrie",
@@ -78,6 +80,7 @@
         "month": 10,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Ορθόδοξος Συναξαριστής (saint.gr), 6 Οκτωβρίου — «Άγιος Θωμάς ο Απόστολος»",
         "url": "https://www.saint.gr/10/06/index.aspx",
@@ -93,6 +96,7 @@
         "calendar": "julian",
         "note": "First of the two the Ohrid Prologue enumerates for this day. It is the only one of the three calendars that keep him to name his Indian converts and to tell his coming late to the Dormition. It gives no year, as the other two do not."
       },
+      "leads": true,
       "source": {
         "text": "Охридски пролог, 6. октобар ст. к. — «1. Св. апостол Тома. Један од дванаест великих апостола. Кроз његову сумњу у васкрсење Христа Господа добила се нова потврда тога чудесног и спасоносног догађаја.»",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-10-19&prolog=1",

@@ -606,7 +606,7 @@ function wireReckoning(el) {
      * `calendarFor(currentChurch())` under a name for this page's own three
      * readers of it (below, and in `paintChrome`) — the same answer the
      * fast has used since 2026-09-02, now the one the label and the heading
-     * use too, so a reader who has not touched the control sees one
+     * use too past 1024 px, so a reader who has not touched the control sees one
      * reckoning throughout rather than a civil label over a Julian fast.
      */
     const inForce = reckoningInForce();

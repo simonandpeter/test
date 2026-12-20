@@ -38,10 +38,9 @@ here, because a PAT push never updates `origin/main`.
 
 ## In flight
 
-**Nothing is in flight.** `a69b0f0d` carries the night's work; read its CI with
-`scratchpad/ci-flaky.py a69b0f0` rather than trusting a line here. Both colour
-agents handed back and their ledgers are `scratchpad/icon-colour-swaps-a.json`
-and `-b.json`.
+**The Serbian and Russian readings stop in January 2027 and need reading
+again before they do.** `docs/MOBILE-REVIEW.md` has the dates and what is next;
+`src/data/readings-table.js` names each source.
 
 **THE MANIFEST IS OVER ITS BUDGET AND NOBODY HAS PRICED IT.**
 `npm run build:manifest` prints the figure and its own projection at 5,000

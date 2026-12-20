@@ -57,6 +57,7 @@
         "calendar": "julian",
         "note": "His life pages head «Дни памяти: 20 июня (Перенесение мощей) , 30 июня (12 ап.) , 30 ноября» — the translation of his relics, the synaxis of the Twelve, and his own day. One row per church is the schema, so his own day is the feast here and the other two are recorded in this note; the Romanian rows on this folder record the same split from the other side."
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 30 ноября ст. ст. — «Апостола Андрея Первозванного (62).»",
         "url": "https://days.pravoslavie.ru/Days/20261130.html",
@@ -87,6 +88,7 @@
         "calendar": "revised-julian",
         "note": "His own day in the Romanian calendar, where the line reads «Sfântul Apostol Andrei, cel Înti Chemat, Ocrotitorul României» and the calendar keeps him as the protector of Romania, with a full life, a proper troparion, a canon and an acathist. The Synaxis of the Twelve on 30 iunie is recorded separately."
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 30 noiembrie — «†) Sfântul Apostol Andrei, cel Înti Chemat, Ocrotitorul României», the day's first entry",
         "url": "https://doxologia.ro/30-noiembrie",
@@ -116,6 +118,7 @@
         "month": 11,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 13.12.2025 (30. новембар ст. ст.) — „Св. апостол Андреја Првозвани.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2025-12-13&prolog=1",

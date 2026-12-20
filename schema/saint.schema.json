@@ -185,6 +185,10 @@
         "church": { "type": "string", "minLength": 1 },
         "status": { "enum": ["venerated", "not-venerated", "undocumented"] },
         "feast": { "$ref": "#/$defs/feast" },
+        "leads": {
+          "$comment": "This church's day belongs to this saint, so the Daily page opens on them whatever else the corpus holds for it. Editorial, and only for a day nobody would dispute.",
+          "const": true
+        },
         "titles": { "type": "array", "items": { "type": "string" } },
         "rank": {
           "$comment": "The typikon's rank of the service this church keeps for the figure, where the source states it — vigil, polyeleos, great doxology, six stichera, or a simple service. It is what the red-letter idiom is for in this tradition, and it is a sourced editorial datum, not an inference from a date.",
@@ -209,6 +213,11 @@
             "properties": { "status": { "enum": ["not-venerated", "undocumented"] } }
           },
           "then": { "not": { "required": ["feast"] } }
+        },
+        {
+          "$comment": "A saint leads a day, so there has to be one.",
+          "if": { "required": ["leads"] },
+          "then": { "required": ["feast"] }
         }
       ]
     },

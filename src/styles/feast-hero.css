@@ -1,7 +1,7 @@
 /*
  * The Daily hero when the day's subject is a feast and not a saint.
  *
- * `src/data/feasts-fixed.js` says why eight days need a record the corpus
+ * `src/data/feasts-fixed.js` says why some days need a record the corpus
  * cannot hold; `views/daily/panel.js` prints it with the saint hero's own
  * classes, because the shape on the page is the same shape and calendar.css
  * draws all of it from classes. This sheet is only the difference, which comes
@@ -30,7 +30,7 @@
  */
 .hero-feast .hero-media {
   background-color: var(--field);
-  /* The fallback is the standing panel these eight are, for a record that
+  /* The fallback is the standing panel these all are, for a record that
      somehow reaches the page without its dimensions: a shape that is wrong by
      a few per cent mats correctly, and no shape at all is a collapsed box. */
   aspect-ratio: var(--hero-shape, 3 / 4);

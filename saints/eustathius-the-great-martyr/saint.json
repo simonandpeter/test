@@ -35,6 +35,7 @@
         "month": 9,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 20 сентября ст. ст. — «Вмч. Евстафия Плакиды, жены его Феопистии и чад их Агапия и Феописта (ок. 118)»",
         "url": "https://days.pravoslavie.ru/Days/20260920.html",
@@ -49,6 +50,7 @@
         "month": 9,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 20 septembrie — «Sfântul Mare Mucenic Eustatie și soția sa Teopista, cu cei doi fii: Agapie și Teopist»",
         "url": "https://doxologia.ro/20-septembrie",
@@ -63,6 +65,7 @@
         "month": 9,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Ορθόδοξος Συναξαριστής (saint.gr), 20 Σεπτεμβρίου — «Άγιος Ευστάθιος και η συνοδεία του, Θεοπίστη η σύζυγος του, Αγάπιος και Θεόπιστος τα παιδιά του»",
         "url": "https://www.saint.gr/09/20/index.aspx",
@@ -77,6 +80,7 @@
         "month": 9,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 03.10.2026 (20. септембар ст. ст.) — „Св. вел. муч. Евстатије Плакида“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-10-03&prolog=1",

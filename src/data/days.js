@@ -54,5 +54,5 @@ export async function readyDays() {
 /** What one church's calendar recorded for a day, or null. */
 export const recordedDay = (iso, churchId) => records?.recordedDay(iso, churchId) ?? null;
 
-/** The last civil date any calendar has been read for, or null before they land. */
-export const recordsReach = () => records?.RECORDS_REACH ?? null;
+/** The last civil date this church's readings are recorded for, or null before they land. */
+export const recordsReach = (churchId) => records?.RECORDS_REACH[churchId] ?? null;

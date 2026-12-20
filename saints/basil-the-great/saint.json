@@ -52,6 +52,7 @@
         "month": 1,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 1 января ст. ст. — «Свт. Василия Великого, архиеп. Кесарии Каппадокийской (379)»",
         "url": "https://days.pravoslavie.ru/Days/20260101.html",
@@ -70,6 +71,7 @@
         "month": 1,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "doxologia.ro, calendarul zilei pentru 1 ianuarie — «(✝) Sfântul Ierarh Vasile cel Mare, Arhiepiscopul Cezareei Capadociei»",
         "url": "https://doxologia.ro/1-ianuarie",
@@ -84,6 +86,7 @@
         "month": 1,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Ορθόδοξος Συναξαριστής (saint.gr), 1 Ιανουαρίου — «Άγιος Βασίλειος ο Μέγας»",
         "url": "https://www.saint.gr/01/01/index.aspx",
@@ -99,6 +102,7 @@
         "calendar": "julian",
         "note": "The Ohrid Prologue keeps him again on 30. јануар ст. ст. (civil 2026-02-12, https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-02-12&prolog=1, read 3 October 2026), under the joint heading „Света Три Јерарха“, whose own text names the three and gives each his own January day — „Василије 1. јануар, Григорије 25. јануар и Златоуст 27. јануар“. The corpus keeps one feast to a church, so he renders on 1 January only."
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 14.01.2026 (1. јануар ст. ст.) — „Св. Василије Велики архиеп. Кесаријски.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-01-14&prolog=1",
@@ -113,6 +117,7 @@
         "month": 1,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 30 января ст. ст. — «Собор Вселенских учителей и святителей Василия Великого, Григория Богослова и Иоанна Златоустого.»",
         "url": "https://days.pravoslavie.ru/Days/20260130.html",

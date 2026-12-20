@@ -19,7 +19,7 @@
  *
  * ## The one subtlety, and it is the whole reason this file exists
  *
- * **The eight Great Feasts are not in `saints/`.** `src/data/feasts-fixed.js`
+ * **The fixed feasts are not in `saints/`.** `src/data/feasts-fixed.js`
  * says why — their subject is not a person who ever lived on earth — and
  * `lib/fixed-feasts.js` makes the feast lead the day over any saint of it. So
  * a count taken from `saints/` alone reports the Nativity, the Dormition, the
@@ -82,7 +82,7 @@ for (const slug of fs.readdirSync(SAINTS_DIR)) {
   }
 }
 
-/* ---- what the eight records cover, per church ----------------------------- */
+/* ---- what the fixed records cover, per church ----------------------------- */
 
 const feastDays = new Map(); // church -> Set(key)
 for (const feast of FIXED_FEASTS) {

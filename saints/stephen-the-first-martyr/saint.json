@@ -48,6 +48,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 27 декабря ст. ст. — «Ап. первомч. и архидиакона Стефана (ок. 34).»",
         "url": "https://days.pravoslavie.ru/Days/20261227.html",
@@ -63,6 +64,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 27 decembrie — «Sfântul Apostol, Întâiul Mucenic și Arhidiacon Ștefan»",
         "url": "https://doxologia.ro/27-decembrie",
@@ -77,6 +79,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 27ης Δεκεμβρίου — «Άγιος Στέφανος ο Πρωτομάρτυρας και Αρχιδιάκονος»",
         "url": "https://www.saint.gr/12/27/index.aspx",

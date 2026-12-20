@@ -1,8 +1,7 @@
 /**
- * Resolving a fixed feast onto a civil day, and ranking it against the day's
- * saints.
+ * Resolving a feast onto a civil day, and ranking it against the day's saints.
  *
- * `src/data/feasts-fixed.js` says why these eight records exist outside the
+ * `src/data/feasts-fixed.js` says why these records exist outside the
  * corpus. This module is their only reader: it converts each record's
  * per-church `observance` into civil dates exactly as `lib/feasts.js` converts
  * a saint's attestation — same helper, same rule that nothing pre-converted is
@@ -10,7 +9,7 @@
  */
 
 import { CHURCHES_BY_ID } from '../data/churches.js';
-import { FIXED_FEASTS } from '../data/feasts-fixed.js';
+import { FIXED_FEASTS, MOVABLE_FEASTS } from '../data/feasts-fixed.js';
 import { pickHero } from './calendar-page.js';
 import { feastOccurrences, toIsoDate } from './feasts.js';
 
@@ -33,7 +32,9 @@ function indexFor(year, churchId) {
   index = new Map();
   const church = CHURCHES_BY_ID[churchId];
   if (church && church.enabled !== false) {
-    for (const feast of FIXED_FEASTS) {
+    // The movable days go in last, so one of them keeps a civil day it shares:
+    // the Annunciation can fall on Great Friday, on Great Saturday or on Pascha.
+    for (const feast of [...FIXED_FEASTS, ...MOVABLE_FEASTS]) {
       for (const { church: id, feast: when } of feast.observance) {
         if (id !== churchId) continue;
         for (const occurrence of feastOccurrences(when, year, church)) {
@@ -46,7 +47,7 @@ function indexFor(year, churchId) {
   return index;
 }
 
-/** The fixed feast this civil day is in this church, or null. */
+/** The feast this civil day is in this church, fixed or movable, or null. */
 export function fixedFeastOn(iso, churchId) {
   if (!iso || !churchId) return null;
   return indexFor(Number(iso.slice(0, 4)), churchId).get(iso) ?? null;
@@ -65,7 +66,7 @@ export function fixedFeastOn(iso, churchId) {
  * the kind of record it happens to be able to store.
  *
  * `pickHero`'s own rules are untouched and still decide every day that has no
- * fixed feast — this function calls it unchanged for those. The two kinds are
+ * feast record — this function calls it unchanged for those. The two kinds are
  * returned as a tagged pair rather than as a slug, because a feast has no slug
  * and never gets one: there is no page behind it to link to.
  */

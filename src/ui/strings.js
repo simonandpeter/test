@@ -228,6 +228,7 @@ export const STRINGS = {
        looked whole while the half that is read off a calendar was simply
        absent. Said once, in prose, in the register of the three silences. */
     beyondRecords: 'The readings and hymns are recorded as far as {until}, and this day is past that. What stands above - the fast, the tone and the week - is computed, and holds for any date.',
+    noReadings: 'No Epistle or Gospel is recorded here for this day.',
     heroIn: 'In the {church}',
     densityLabel: '{count} commemorations',
     openSaint: 'Read about {name}',
@@ -470,6 +471,7 @@ export const STRINGS = {
       // kept exactly as the calendar printed it.
       epistle: 'Epistle',
       gospel: 'Gospel',
+      prophecy: 'Old Testament',
     },
     /*
      * Whose name day it is (author, 2026-08-26: "add name days"). A heading
@@ -547,22 +549,12 @@ export const STRINGS = {
     /*
      * The day panel's notices, as a lead and a pointer (redrawn 2026-08-27).
      *
-     * The two halves used to be one string apiece, which is what let 28 August
-     * 2026 print the Dormition's chip, its readings and its troparion around
-     * the sentence "Nothing in the Russian calendar today" - the day's subject
-     * being a feast, and the page's subject being a saint folder, of which
-     * that day has none. A lead says what the day *is*; the pointer says where
-     * the other churches' commemorations are; and the feast lead is the one
-     * that was missing. Both halves keep their old wording to the word.
+     * A lead says what the day is in this church's calendar; the pointer says
+     * where the other churches' commemorations are. A Great Feast never comes
+     * here: it has a record of its own and is painted as the day's card.
      */
     silence: {
       none: 'Nothing in the {church} calendar today.',
-      feast: 'Today is {feast} in the {church} calendar.',
-      // Only where the day's own record is here to say it of. Past 13 January
-      // 2027 there are no readings below, and the sentence would be promising
-      // what the page cannot show.
-      feastRecords: 'The readings and hymns below are the feast’s own.',
-      feastNoSaints: 'No saint of the day is a folder here yet.',
       elsewhereOne:
         'One commemoration falls today in another church’s calendar - change ' +
         'calendar in the header to see it.',

@@ -60,6 +60,7 @@
         "month": 7,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 22 июля ст. ст. — «Мироносицы равноап. Марии Магдалины (I).»",
         "url": "https://days.pravoslavie.ru/Days/20260722.html",
@@ -75,6 +76,7 @@
         "month": 7,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 22 iulie — «Sfânta Mironosiță și întocmai cu Apostolii Maria Magdalena»",
         "url": "https://doxologia.ro/22-iulie",
@@ -89,6 +91,7 @@
         "month": 7,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 22ας Ιουλίου — «Αγία Μαρία η Μαγδαληνή η Μυροφόρος και Ισαπόστολος»",
         "url": "https://www.saint.gr/07/22/index.aspx",
@@ -104,6 +107,7 @@
         "month": 7,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 04.08.2026 (22. јул ст. ст.) — „Марија Магдалина.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-08-04&prolog=1",

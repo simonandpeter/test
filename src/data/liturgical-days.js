@@ -1,11 +1,10 @@
 /**
  * What each church's own calendar printed for a day, read off that calendar
  * and recorded here by hand (author's instruction, 2026-08-22): the scripture
- * readings and the fasting note, per civil date, per church. The lectionary
- * itself is not yet in the build — this is 23 August to 19 September 2026 (the
- * week recorded by hand on 22 August, and the three weeks that followed,
- * generated from the same four calendars on 23 August), and the
- * Daily page prints a day's readings only where they are recorded. The
+ * readings and the fasting note, per civil date, per church. The days after
+ * these come from `readings-table.js`, which carries readings alone and names
+ * its own sources. The Daily page prints a day's readings only where they are
+ * recorded. The
  * paschal-cycle title, the tone and whether a day is a fast are computed in
  * lib/liturgy.js and checked against these same pages in its tests.
  *
@@ -26,6 +25,8 @@
  *   greek    — saint.gr/MM/DD/index.aspx
  *   serbian  — pravoslavno.rs/index.php?q=citanja&datum=YYYY-MM-DD (readings, the Prologue), ?tropar=MMDD (the day's troparion)
  */
+
+import { READINGS_TABLE } from './readings-table.js';
 
 const RU = (mmdd) => `https://days.pravoslavie.ru/Days/2026${mmdd}.html`;
 const RO = (dd) => `https://doxologia.ro/${dd}-august`;
@@ -4245,11 +4246,61 @@ export const LITURGICAL_DAYS = {
   },
 };
 
+const GOSPELS = /^(Matthew|Mark|Luke|John) /;
+const PROPHECIES = /^(Genesis|Proverbs|Isaiah|Joel|Zechariah) /;
+
+/** Each church's own words for the three kinds of reading, and the page a table day was read from. */
+const TABLE = {
+  russian: {
+    labels: ['Epistle', 'Gospel'],
+    source: (iso) => ({ text: 'azbyka.ru, Православный церковный календарь', url: `https://azbyka.ru/days/${iso}` }),
+  },
+  romanian: {
+    labels: ['Apostol', 'Evanghelie'],
+    source: (iso) => ({
+      text: `doxologia.ro, calendar ortodox ${iso.slice(0, 4)}`,
+      url: `https://doxologia.ro/calendar-ortodox/${iso.slice(0, 4)}${iso.slice(5, 7)}`,
+    }),
+  },
+  greek: {
+    labels: ['Απόστολος', 'Ευαγγέλιο', 'Παλαιά Διαθήκη'],
+    source: (iso) => ({
+      text: 'Ελληνική Ορθόδοξη Αρχιεπισκοπή Αμερικής (goarch.org)',
+      url: `https://onlinechapel.goarch.org/daily.asp?date=${+iso.slice(5, 7)}/${+iso.slice(8)}/${iso.slice(0, 4)}`,
+    }),
+  },
+  serbian: {
+    labels: ['Апостол', 'Јеванђеље'],
+    source: (iso) => ({
+      text: 'pravoslavno.rs, читања дана',
+      url: `https://www.pravoslavno.rs/index.php?q=citanja&datum=${iso}`,
+    }),
+  },
+};
+
+for (const [church, days] of Object.entries(READINGS_TABLE)) {
+  const { labels, source } = TABLE[church];
+  for (const [iso, line] of Object.entries(days)) {
+    const day = (LITURGICAL_DAYS[iso] ??= {});
+    // A day read by hand carries more than its readings, so it stands.
+    day[church] ??= {
+      readings: line.split(' | ').map((entry) => {
+        const [ref, set] = entry.split(' = ').reverse();
+        const kind = labels[GOSPELS.test(ref) ? 1 : PROPHECIES.test(ref) ? 2 : 0];
+        return r(set ? `${kind} (${set})` : kind, ref);
+      }),
+      fastingNote: null,
+      source: source(iso),
+    };
+  }
+}
+
 /** What one church's calendar recorded for a day, or null. */
 export const recordedDay = (iso, churchId) => LITURGICAL_DAYS[iso]?.[churchId] ?? null;
 
 /**
- * The last civil date any of the four calendars has been read for.
+ * The last civil date each church's readings are recorded for. One date per
+ * church, because the four sources stop in different months.
  *
  * Derived, never written down: a literal date in a printed sentence is a
  * sentence that goes stale, and one already had — the Daily page told readers
@@ -4257,7 +4308,12 @@ export const recordedDay = (iso, churchId) => LITURGICAL_DAYS[iso]?.[churchId] ?
  * true. The Daily page uses this to say, once and in prose, that a day past
  * the end of the records has no readings rather than none printed.
  */
-export const RECORDS_REACH = Object.keys(LITURGICAL_DAYS).sort().at(-1) ?? null;
+export const RECORDS_REACH = {};
+for (const iso of Object.keys(LITURGICAL_DAYS).sort()) {
+  for (const [church, record] of Object.entries(LITURGICAL_DAYS[iso])) {
+    if (record.readings.length) RECORDS_REACH[church] = iso;
+  }
+}
 
 /** A Bible Gateway link for a reference, in the NKJV for now (author, 2026-08-22). */
 export const bibleGatewayUrl = (ref) =>

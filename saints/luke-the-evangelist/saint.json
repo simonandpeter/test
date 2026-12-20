@@ -64,6 +64,7 @@
         "month": 10,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "doxologia.ro, calendarul zilei pentru 18 octombrie — «Sfântul Apostol și Evanghelist Luca»",
         "url": "https://doxologia.ro/18-octombrie",
@@ -78,6 +79,7 @@
         "month": 10,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 18ης Οκτωβρίου — «Άγιος Λουκάς ο Ευαγγελιστής»",
         "url": "https://www.saint.gr/10/18/index.aspx",
@@ -93,6 +95,7 @@
         "month": 10,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 31.10.2026 (18. октобар ст. ст.) — „Св. Лука апостол и јеванђелист.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-10-31&prolog=1",

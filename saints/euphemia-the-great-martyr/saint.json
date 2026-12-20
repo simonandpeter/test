@@ -44,6 +44,7 @@
         "month": 9,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 16 сентября ст. ст. — «Вмц. Евфимии всехвальной (304)»",
         "url": "https://days.pravoslavie.ru/Days/20260916.html",
@@ -59,6 +60,7 @@
         "calendar": "revised-julian",
         "note": "doxologia.ro keeps her a second time on 11 iulie, printing the same life of her martyrdom under the same heading «Sfânta Mare Muceniță Eufimia» (https://doxologia.ro/11-iulie, read 24 September 2026), with a troparion of its own that is about the Fourth Council and not about her passion. One attestation row per church is the schema, so the July day is recorded here and the saint renders on 16 septembrie only."
       },
+      "leads": true,
       "source": {
         "text": "doxologia.ro, 16 septembrie — „Sfânta Mare Muceniță Eufimia”",
         "url": "https://doxologia.ro/16-septembrie",
@@ -73,6 +75,7 @@
         "month": 9,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Ορθόδοξος Συναξαριστής (saint.gr), 16 Σεπτεμβρίου — «Αγία Ευφημία»",
         "url": "https://www.saint.gr/09/16/index.aspx",
@@ -87,6 +90,7 @@
         "month": 9,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 29.09.2026 (16. септембар ст. ст.) — „Св. вел. муч. Ефимија.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-09-29&prolog=1",

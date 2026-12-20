@@ -98,13 +98,9 @@ test('a populated day renders the hero, and each tradition in its own reckoning'
   await expect(page.locator('.hero-name')).not.toHaveText('Venerable Anthony the Great');
   await expect(page.locator('[data-slot="main"]')).not.toContainText('Anthony the Great');
   await page.goto('/calendar/2026-01-17', { waitUntil: 'networkidle' });
-  // He is kept on this civil day and named on it; which saint of a full day
-  // leads it is the hero rule's question, and the Greek 17 January now has
-  // eight to choose from.
-  // Counted, not read for visibility: the register virtualises, and on CI the
-  // only link to him in the mounted part was the row's own "Continue reading",
-  // which is hidden until its row is reached.
-  await expect(page.locator('.register a[href*="anthony-the-great"]')).not.toHaveCount(0);
+  // The day is his (`leads` on his attestation), so he opens it ahead of the
+  // others the Greek calendar keeps then.
+  await expect(page.locator('.hero-name')).toContainText('Anthony the Great');
   // Only the civil date is printed (author, 2026-08-24): the line that gave
   // the day in the church's own reckoning went with the "Change calendar"
   // control under the strip, because two dates for one day read as confusion
@@ -727,18 +723,16 @@ test('the hero name takes the whole line, with no mark to make room for', async 
    * so the assertion turns over on the same day and the same saint: the name's
    * own box is now the whole column rather than the column less a mark.
    *
-   * 14 September 2026 in the Romanian calendar is the day's sole Romanian
-   * entry, so pickHero is deterministic rather than the usual hash over a
-   * pool — and "Cuviosul Mucenic Macarie, ucenicul Patriarhului Nifon" is long
-   * enough to wrap at 360 px without being built for the test.
+   * 26 October 2026 in the Romanian calendar has one saint and no feast, so
+   * who leads is not a choice, and his name is long enough to wrap at 360 px.
    */
   await page.setViewportSize({ width: 360, height: 780 });
   await ready(page, { church: 'romanian' });
-  await page.goto('/calendar/2026-09-14', { waitUntil: 'networkidle' });
+  await page.goto('/calendar/2026-10-26', { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
 
   const name = page.locator('.hero-name');
-  await expect(name).toContainText('Macarius');
+  await expect(name).toContainText('Demetrius');
   await expect(page.locator('.hero .bookmark')).toHaveCount(0);
 
   const m = await page.evaluate(() => {
@@ -1007,13 +1001,13 @@ test('the readings of the day link to Bible Gateway and name the page they were 
   await openChooser(page);
   await page.locator('#church-panel [data-church="greek"]').click();
   await expect(page.locator('[data-readings] .readings a').first()).toHaveText('2 Corinthians 11:5-21');
-  // 20 September is a recorded day for the Russian and Romanian calendars
-  // since Amendment 44 — but not for the Greek, which is the church selected
-  // here: saint.gr publishes about a fortnight ahead and its records stop on
-  // the 19th. So this still shows nothing, and now it shows nothing for a
-  // reason a reader could check.
+  // The Serbian source had dropped 20 September when it was read, so there is
+  // nothing to print, and the page says so.
+  await openChooser(page);
+  await page.locator('#church-panel [data-church="serbian"]').click();
   await page.goto('/calendar/2026-09-20', { waitUntil: 'networkidle' });
   await expect(page.locator('[data-readings]')).toHaveCount(0);
+  await expect(page.locator('.no-readings')).toHaveText('No Epistle or Gospel is recorded here for this day.');
 });
 
 
@@ -1498,6 +1492,21 @@ test('the fast bubble goes when the reader moves on', async ({ page }) => {
   await expect(page.locator('.fast-bubble')).toBeVisible();
   await fast.click();
   await expect(page.locator('.fast-bubble')).toHaveCount(0);
+});
+
+
+test('a phone keeps a Julian church’s Nativity on 7 January, under civil dates', async ({ page }) => {
+  await ready(page, { church: 'russian', reckoning: null });
+  await phone(page);
+  await page.goto('/calendar/2026-12-25', { waitUntil: 'networkidle' });
+  await expect(page.locator('.cal-date')).toHaveText(/25 Dec/);
+  await expect(page.locator('[data-liturgy] .occasion-chip')).toHaveText('the Nativity Fast');
+  await expect(page.locator('[data-liturgy] .feast-chip')).toHaveCount(0);
+
+  await page.goto('/calendar/2027-01-07', { waitUntil: 'networkidle' });
+  await expect(page.locator('.cal-date')).toHaveText(/7 Jan/);
+  await expect(page.locator('[data-liturgy] .feast-chip')).toContainText('Nativity');
+  await expect(page.locator('[data-liturgy] .fast')).toHaveText(/^No Fast/);
 });
 
 
@@ -2098,13 +2107,13 @@ test('the day the site used to run dry on is lit, and reads off the calendar tha
   await expect(page.locator('[data-readings] .readings-source a'))
     .toHaveAttribute('href', /days\.pravoslavie\.ru\/Days\/20260907\.html/);
 
-  // and the Greek is still and deliberately dark on that day, which is the
-  // author's instruction of 2026-08-26 holding: its saints are folders, its
-  // days are not.
+  // and the Greek names the Archdiocese's feed, which is where its days after
+  // 19 September were read.
   await openChooser(page);
   await page.locator('#church-panel [data-church="greek"]').click();
   await page.goto('/calendar/2026-09-20', { waitUntil: 'networkidle' });
-  await expect(page.locator('[data-readings]')).toHaveCount(0);
+  await expect(page.locator('[data-readings] .readings-source a'))
+    .toHaveAttribute('href', 'https://onlinechapel.goarch.org/daily.asp?date=9/20/2026');
 });
 
 
@@ -2201,41 +2210,44 @@ test('a day whose calendar is recorded but whose saints are not says which half 
 });
 
 
-test('the Romanian months carry Romanian book names, and stop where doxologia stops', async ({ page }) => {
-  /*
-   * doxologia.ro's URL carries no year and the site keeps one calendar year,
-   * so `/1-ianuarie` serves 1 January *2026* — a date already past. Every page
-   * asked for in January 2027 was refused for printing the wrong year, and the
-   * Romanian records end on 31 December. The Russian keeps going to 13 January
-   * 2027, because its URL carries the Julian date and the Julian year has not
-   * turned over yet.
-   */
+test('each church stops where its own source stops, and says so in its own date', async ({ page }) => {
   await ready(page, { church: 'romanian', language: 'ro' });
   await page.goto('/calendar/2026-12-31', { waitUntil: 'networkidle' });
   await expect(page.locator('[data-readings] .readings li').first()).toBeVisible();
   await expect(page.locator('[data-readings] .readings-source a'))
     .toHaveAttribute('href', /doxologia\.ro\/31-decembrie/);
 
-  // 1 January is past what doxologia serves: nothing recorded, nothing borrowed
+  // The new year goes on, from the calendar's month page.
   await page.goto('/calendar/2027-01-01', { waitUntil: 'networkidle' });
-  await expect(page.locator('[data-readings]')).toHaveCount(0);
+  await expect(page.locator('[data-readings] .readings li')).toHaveCount(2);
+  await expect(page.locator('[data-readings] .readings li').first()).toContainText('Coloseni 2:8-12');
+  await expect(page.locator('[data-readings] .readings-source a'))
+    .toHaveAttribute('href', 'https://doxologia.ro/calendar-ortodox/202701');
 
-  // but the Russian is still printing that day
-  await openChooser(page);
-  await page.locator('#church-panel [data-church="russian"]').click();
-  await page.goto('/calendar/2027-01-01', { waitUntil: 'networkidle' });
-  await expect(page.locator('[data-readings] .readings li').first()).toBeVisible();
-  /*
-   * And one day past its own end, nothing — **read off the records rather
-   * than typed as 14 January 2027**, which was where they stopped on the day
-   * this was written and is the first thing a reading wave moves. The day
-   * after `RECORDS_REACH` is past every church's, which is what makes it the
-   * day no calendar prints.
-   */
-  const pastRecords = new Date(`${RECORDS_REACH}T00:00:00Z`);
-  pastRecords.setUTCDate(pastRecords.getUTCDate() + 1);
-  await page.goto(`/calendar/${pastRecords.toISOString().slice(0, 10)}`, { waitUntil: 'networkidle' });
+  // A weekday of Lent has none printed, which is not the end of the records.
+  await page.goto('/calendar/2027-03-15', { waitUntil: 'networkidle' });
   await expect(page.locator('[data-readings]')).toHaveCount(0);
+  await expect(page.locator('.no-readings')).toHaveText(
+    'Pentru această zi nu este consemnat aici niciun Apostol și nicio Evanghelie.',
+  );
+  await expect(page.locator('.beyond-records')).toHaveCount(0);
+
+  // The Serbian stops in January while the Romanian runs on to December.
+  await openChooser(page);
+  await page.locator('#church-panel [data-church="serbian"]').click();
+  const past = new Date(`${RECORDS_REACH.serbian}T00:00:00Z`);
+  past.setUTCDate(past.getUTCDate() + 1);
+  await page.goto(`/calendar/${past.toISOString().slice(0, 10)}`, { waitUntil: 'networkidle' });
+  await expect(page.locator('[data-readings]')).toHaveCount(0);
+  await expect(page.locator('.beyond-records')).toContainText(/19 ianuarie 2027/i);
+});
+
+
+test('the Lenten weekdays of the Greek calendar read the Old Testament', async ({ page }) => {
+  await ready(page, { church: 'greek', language: 'en' });
+  await page.goto('/calendar/2027-03-22', { waitUntil: 'networkidle' });
+  await expect(page.locator('[data-readings] .reading-label')).toHaveText(Array(3).fill('Old Testament'));
+  await expect(page.locator('[data-readings] .readings a').first()).toHaveText('Isaiah 4:2-5:7');
 });
 
 
@@ -2751,7 +2763,7 @@ test('a Great Feast the corpus cannot hold is the day\u2019s whole subject', asy
    * readings and the hymns asserted further down are the day records', so a
    * feast before the records begin would be the wrong shape of answer.
    */
-  const bare = feastWithoutFolders('russian', { record: true, recorded: true });
+  const bare = feastWithoutFolders('russian', { recorded: true });
   await desk(page);
   await page.goto(bare.route, { waitUntil: 'networkidle' });
 
@@ -2810,7 +2822,7 @@ test('a Great Feast the corpus cannot hold is the day\u2019s whole subject', asy
     const now = JSON.parse(localStorage.getItem(key) ?? '{}');
     localStorage.setItem(key, JSON.stringify({ ...now, church: 'greek' }));
   });
-  const covered = feastWithoutFolders('greek', { record: true });
+  const covered = feastWithoutFolders('greek');
   await page.goto(covered.route, { waitUntil: 'networkidle' });
   await expect(feastName).toHaveText(covered.feast.title.en);
   await expect(page.locator('.empty-day')).toHaveCount(0);
@@ -2908,48 +2920,15 @@ test('a Great Feast is the day’s main card on a phone too, at a saint card’s
 });
 
 
-test('a Great Feast with no record of its own still says what the day is', async ({ page }) => {
-  /*
-   * The other half of the day above, and the half the note still writes
-   * (2026-10-03). Eight feasts have records in `src/data/feasts-fixed.js`;
-   * the Meeting and the Exaltation are the two Great Feasts of 2026 that have
-   * neither a record nor a folder on the day, so `emptyDayNote`'s feast
-   * sentence is what a reader meets there \u2014 a note about the folders, not
-   * about the day.
-   *
-   * `feastWithoutFolders(church, { record: false })` finds it rather than a
-   * date being written here, because the next batch to give one of those two
-   * days a folder would otherwise leave this test asserting prose the page no
-   * longer writes.
-   */
-  await ready(page, { church: 'russian', language: 'en', reckoning: null });
-  await desk(page);
-
-  const bare = feastWithoutFolders('russian', { record: false });
-  await page.goto(bare.route, { waitUntil: 'networkidle' });
-
-  const note = page.locator('.empty-day');
-  await expect(note).toContainText(
-    `Today is ${STRINGS.calendar.feasts.names[bare.key]} in the Russian calendar`,
-  );
-  await expect(note).not.toContainText('Nothing in the Russian calendar today');
-  // What is missing is the folders, and the note says so in those words.
-  await expect(note).toContainText('No saint of the day is a folder here yet');
-  // The pointer half of the old sentence survives the split intact.
-  await expect(note).toContainText('other churches\u2019 calendars');
-  // No feast hero on this day: there is no record to make one from.
-  await expect(page.locator('.hero-feast')).toHaveCount(0);
-
-  /*
-   * Past the end of the day records the readings clause comes off, because
-   * there are none below to be the feast's own \u2014 which is the same defect one
-   * horizon further on. The same feast, one year on, is past `RECORDS_REACH`.
-   */
-  await page.goto(`/calendar/${bare.iso.replace('2026', '2027')}`, { waitUntil: 'networkidle' });
-  await expect(note).toContainText(
-    `Today is ${STRINGS.calendar.feasts.names[bare.key]} in the Russian calendar`,
-  );
-  await expect(note).not.toContainText('readings and hymns below');
+test('Pascha opens the day, over the saints of it and past the hand-written records', async ({ page }) => {
+  await ready(page, { church: 'romanian', language: 'en', reckoning: null });
+  await phone(page);
+  await page.goto('/calendar/2027-05-02', { waitUntil: 'networkidle' });
+  await expect(page.locator('.hero-feast')).toHaveCount(1);
+  await expect(page.locator('.feast-name')).toHaveText('Pascha, the Resurrection of Christ');
+  await expect(page.locator('.hero-feast img')).toHaveJSProperty('complete', true);
+  expect(await page.locator('.hero-feast img').evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('[data-readings] .readings li')).toHaveText([/Acts 1:1-8/, /John 1:1-17/]);
 });
 
 
@@ -2996,7 +2975,7 @@ test.use({ serviceWorkers: 'block' });
 
 test('the day records say where they stop, and the corpus says how far it reaches', async ({ page }) => {
   /*
-   * Found in review, 2026-08-27: past 13 January 2027 the readings and the
+   * Found in review, 2026-08-27: past the last recorded day the readings and the
    * hymns simply stopped. The computed lines — the fast, the tone, the week —
    * hold for any date, so a day in March 2027 printed all three and looked
    * whole, with the half that is read off a calendar silently absent.
@@ -3013,7 +2992,7 @@ test('the day records say where they stop, and the corpus says how far it reache
 
   await page.goto('/calendar/2027-03-10', { waitUntil: 'networkidle' });
   const beyond = page.locator('.beyond-records');
-  await expect(beyond).toContainText('recorded as far as 13 January 2027');
+  await expect(beyond).toContainText('recorded as far as 31 January 2027');
   await expect(beyond).toContainText('computed');
 
   // Inside the records nothing of the sort is said, because there the

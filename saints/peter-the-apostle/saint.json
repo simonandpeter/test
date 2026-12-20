@@ -47,6 +47,7 @@
         "calendar": "julian",
         "note": "The same menologion day this folder's Romanian, Greek and Serbian rows already carry, so there is no second day and none is noted. The line is the joint feast of the two, «Славных и всехвальных первоверховных апостолов Петра и Павла (67).», and the day page's two hymns are joint likewise; both are written on both folders. **NO RUSSIAN NAME FORM WAS STORED AND THAT IS DELIBERATE.** The name link gives «Апостол Петр» and «Апостол Павел», and stripping the rank word leaves a bare forename which this corpus already holds many times over — «Петр» alone has eleven holders and «Павел» more — so storing it would widen a fold for no gain, the calendar having given no epithet and no surname to either apostle. Withholding the form is the answer the previous Russian block took three times on 22 июня. **A YEAR IS WRITTEN WHERE THE FOLDER HAD NONE.** The line's «(67)» is the only year any of this folder's four sources has given, and it is recorded as a traditional death year for both apostles with the line quoted; no other calendar here dates them at all. The index of lives this calendar links was NOT read whole — this folder's life is already written out of its other sources — and that is said plainly rather than claimed otherwise."
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 29 июня ст. ст. — «Славных и всехвальных первоверховных апостолов Петра и Павла (67).»",
         "url": "https://days.pravoslavie.ru/Days/20260629.html",
@@ -62,6 +63,7 @@
         "calendar": "revised-julian",
         "note": "doxologia.ro also names him in the Synaxis of the Twelve Apostles on 30 iunie; under the corpus rule of one row per church the second day is recorded here and he is not rendered on it."
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 29 iunie — «Sfinții Apostoli Petru și Pavel»",
         "url": "https://doxologia.ro/29-iunie",
@@ -77,6 +79,7 @@
         "calendar": "revised-julian",
         "note": "saint.gr names him again the next day, in the Synaxis of the Twelve Apostles of 30 Ιουνίου (https://www.saint.gr/06/30/index.aspx), whose page enumerates the twelve and begins the list with «Σίμωνας (Πέτρος)». The corpus keeps one feast to a church, so the proper day of 29 Ιουνίου stands and the synaxis day is noted here; he is not rendered on it (read 1 October 2026)."
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 29ης Ιουνίου — «Άγιοι Πέτρος και Παύλος Πρωτοκορυφαίοι Απόστολοι»",
         "url": "https://www.saint.gr/06/29/index.aspx",
@@ -91,6 +94,7 @@
         "month": 6,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 12.07.2026 (29. јун ст. ст.) — „Свети апостол Петар.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-07-12&prolog=1",

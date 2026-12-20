@@ -50,6 +50,7 @@
         "calendar": "julian",
         "note": "The Russian line is «Преставление», his falling asleep, and puts it at the beginning of the second century."
       },
+      "leads": true,
       "source": {
         "text": "days.pravoslavie.ru, 26 сентября ст. ст. — «Преставление апостола и евангелиста Иоанна Богослова (начало II).»",
         "url": "https://days.pravoslavie.ru/Days/20260926.html",
@@ -65,6 +66,7 @@
         "calendar": "revised-julian",
         "note": "doxologia.ro also names him in «Soborul Sfinților 12 Apostoli» on 30 iunie, the Synaxis of the Twelve Apostles, whose life calls him «Sfântul Apostol și Evanghelist Ioan, Cuvântătorul de Dumnezeu» (read 24 September 2026). One row per church is the schema, so the second day is recorded here and he does not render on it."
       },
+      "leads": true,
       "source": {
         "text": "doxologia.ro, 26 Septembrie — „Adormirea Sfântului Apostol și Evanghelist Ioan”",
         "url": "https://doxologia.ro/adormirea-sfantului-apostol-evanghelist-ioan",
@@ -79,6 +81,7 @@
         "month": 9,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Ορθόδοξος Συναξαριστής (saint.gr), 26 Σεπτεμβρίου — «Άγιος Ιωάννης ο Θεολόγος (Μετάσταση)»",
         "url": "https://www.saint.gr/09/26/index.aspx",
@@ -94,6 +97,7 @@
         "calendar": "julian",
         "note": "First of the two the Ohrid Prologue enumerates for this day. Read off the Prologue text on the page and not off its entry list, which prints one of the two. **The Prologue keeps him twice and the second day is recorded here, because one attestation row per church is the schema.** Its Julian 8. мај ст. ст. heads an entry „Свети апостол и јеванђелист Јован.“ whose first sentence is a cross-reference back to this very day — „Спомен овог великог апостола и јеванђелиста празнује се 26. септембра.“ — and which then says what the May day is for: „Но 8. маја спомиње се чудо пројављено од гроба његова.“, the wonder shown from his grave. **So the May day is a wonder and not a second repose**, the book itself sends the reader back to September, and this row's day stands. Nothing was moved, no second row was made and he does not render on 8 May; the May account is appended to his life. The same move `athanasius-of-alexandria` took on the Julian 2. мај ст. ст. of this wave, and for the same reason. Read 5 October 2026 at https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-05-21&prolog=1"
       },
+      "leads": true,
       "source": {
         "text": "Охридски пролог, 26. септембар ст. к. — «1. Св. Јован Богослов, апостол и јеванђелист.»",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-10-09&prolog=1",
@@ -123,6 +127,7 @@
         "month": 5,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 8 мая ст. ст. — «Апостола и евангелиста Иоанна Богослова (98-117).»",
         "url": "https://days.pravoslavie.ru/Days/20260508.html",

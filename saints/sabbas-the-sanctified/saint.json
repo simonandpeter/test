@@ -39,6 +39,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 5 декабря ст. ст. — «Прп. Саввы Освященного (532).»",
         "url": "https://days.pravoslavie.ru/Days/20261205.html",
@@ -54,6 +55,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 5 decembrie — «Sfântul Cuvios Sava cel Sfințit»",
         "url": "https://doxologia.ro/5-decembrie",
@@ -68,6 +70,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 5ης Δεκεμβρίου — «Άγιος Σάββας ο Ηγιασμένος»",
         "url": "https://www.saint.gr/12/05/index.aspx",
@@ -83,6 +86,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 18.12.2025 (5. децембар ст. ст.) — „Преподобни Сава Освећени.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2025-12-18&prolog=1",

@@ -57,6 +57,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 12 декабря ст. ст. — «Свт. Спиридона, еп. Тримифунтского, чудотворца (ок. 348)»",
         "url": "https://days.pravoslavie.ru/Days/20261212.html",
@@ -75,6 +76,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 12 decembrie — «Sfântul Ierarh Spiridon, Episcopul Trimitundei»",
         "url": "https://doxologia.ro/12-decembrie",
@@ -89,6 +91,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 12ης Δεκεμβρίου — «Άγιος Σπυρίδων ο Θαυματουργός, επίσκοπος Τριμυθούντος Κύπρου»",
         "url": "https://www.saint.gr/12/12/index.aspx",
@@ -104,6 +107,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 25.12.2025 (12. децембар ст. ст.) — „Свети Спиридон Чудотворац, епископ тримифунтски.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2025-12-25&prolog=1",

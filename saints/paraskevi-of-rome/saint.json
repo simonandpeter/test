@@ -37,6 +37,7 @@
         "month": 7,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 26 iulie — «Sfânta Cuvioasă Muceniță Paraschevi din Roma»",
         "url": "https://doxologia.ro/26-iulie",
@@ -51,6 +52,7 @@
         "month": 7,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 26ης Ιουλίου — «Αγία Παρασκευή η Οσιομάρτυς»",
         "url": "https://www.saint.gr/07/26/index.aspx",
@@ -66,6 +68,7 @@
         "month": 7,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 08.08.2026 (26. јул ст. ст.) — „Преподобна мученица Параскева.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-08-08&prolog=1",

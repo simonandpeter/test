@@ -1,28 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LITURGICAL_DAYS, bibleGatewayUrl, recordedDay } from '../src/data/liturgical-days.js';
+import { LITURGICAL_DAYS, RECORDS_REACH, bibleGatewayUrl, recordedDay } from '../src/data/liturgical-days.js';
+import { bibleUrl, refInLanguage } from '../src/lib/bible.js';
 import { CHURCHES } from '../src/data/churches.js';
 
 /**
- * The days recorded from the calendars themselves.
- *
- * *Amended in place.* This said "23 August – 19 September 2026,
- * every church, every day", and asserted the key set was exactly those 28. It
- * was the whole truth when four calendars had been read for four weeks; the
- * Russian and Romanian records now run months past it and the other two do
- * not, so the claim is a shape rather than a list:
- *
- *   - **23 August – 19 September 2026**: all four calendars, every day
- *     The one allowed gap is the Greek from 7 to 19
- *     September, whose readings saint.gr had not published when read — those
- *     entries say so in a note instead of inventing anything.
- *   - **After that**: the Russian and the Romanian only, and each stops where
- *     its source stops. Those two horizons are pinned below, because they are
- *     facts about the sources rather than about this repository, and the next
- *     sitting should be able to check them rather than rediscover them.
- *   - **The Greek and the Serbian never appear after 19 September**, which is
- *     the author's instruction of 2026-08-26 holding: their saints are in the
- *     corpus, their days are not.
+ * The days recorded from the calendars themselves: 23 August to 19 September
+ * 2026 by hand in all four churches, the Russian and the Romanian by hand for
+ * months after that, and the rest from `readings-table.js`. Where each church
+ * stops is a fact about its source, so it is pinned here.
  */
 
 const FOUR_CALENDARS = [];
@@ -32,71 +18,100 @@ for (let d = new Date(Date.UTC(2026, 7, 23)); d <= new Date(Date.UTC(2026, 8, 19
 const GREEK_UNPUBLISHED = FOUR_CALENDARS.filter((iso) => iso >= '2026-09-07');
 
 /**
- * Where each source stops, measured 2026-08-26.
- *
- * The Russian URL carries the *Julian* date, so it keeps serving through civil
- * 13 January 2027 (Julian 31 December 2026) and 404s the day after. The
- * Romanian URL carries no year at all and the site keeps one calendar year, so
- * `/1-ianuarie` is 1 January *2026* — a date already past — and the last day
- * it can be asked for is 31 December 2026.
+ * The last day each source served when it was read, 20 December 2026. The
+ * Romanian and Greek pages print the whole of 2027; azbyka.ru was read to the
+ * end of January; pravoslavno.rs serves thirty days.
  */
-const RUSSIAN_LAST = '2027-01-13';
-const ROMANIAN_LAST = '2026-12-31';
+const LAST = { russian: '2027-01-31', romanian: '2027-12-31', greek: '2027-12-31', serbian: '2027-01-19' };
 
-test('four calendars for the four weeks, two for the months after, and no day invented past either source', () => {
-  const days = Object.keys(LITURGICAL_DAYS).sort();
+const HOSTS = /^https:\/\/(days\.pravoslavie\.ru|azbyka\.ru|doxologia\.ro|www\.saint\.gr|onlinechapel\.goarch\.org|www\.pravoslavno\.rs)\//;
 
-  // the days are contiguous from the first: no hole anyone would have to explain
-  assert.equal(days[0], '2026-08-23');
-  for (let i = 1; i < days.length; i += 1) {
-    const prev = new Date(`${days[i - 1]}T00:00:00Z`);
-    prev.setUTCDate(prev.getUTCDate() + 1);
-    assert.equal(days[i], prev.toISOString().slice(0, 10), `no gap before ${days[i]}`);
+const allDays = Object.keys(LITURGICAL_DAYS).sort();
+const after = (iso, n = 1) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+
+test('each church is recorded to the end of its own source, and no day is invented past it', () => {
+  assert.equal(allDays[0], '2026-08-23');
+  for (let i = 1; i < allDays.length; i += 1) {
+    assert.equal(allDays[i], after(allDays[i - 1]), `no gap before ${allDays[i]}`);
   }
-  assert.ok(days.length > FOUR_CALENDARS.length, 'the records run past the four weeks');
+  for (const { id } of CHURCHES) {
+    assert.equal(RECORDS_REACH[id], LAST[id], `${id}: the page names the day its readings stop`);
+    assert.equal(recordedDay(after(LAST[id]), id), null, `${id}: nothing past its source`);
+  }
+  // Days with no record inside a church's own run: the Serbian autumn, whose
+  // source had already dropped it, and the Romanian weekdays of Lent and Good
+  // Friday, for which doxologia.ro prints no readings.
+  const gaps = {};
+  for (const { id } of CHURCHES) {
+    gaps[id] = allDays.filter((iso) => iso <= LAST[id] && !recordedDay(iso, id));
+  }
+  assert.deepEqual(gaps.russian, []);
+  assert.deepEqual(gaps.greek, []);
+  assert.equal(gaps.serbian[0], '2026-09-20');
+  assert.deepEqual(gaps.serbian.slice(-2), ['2026-12-19', '2027-01-17'], 'and the day its page misprints');
+  assert.equal(gaps.romanian.length, 32);
+  for (const iso of gaps.romanian) {
+    assert.ok(iso >= '2027-03-10' && iso <= '2027-04-30', `${iso} is before Pascha`);
+    assert.ok(![0, 6].includes(new Date(`${iso}T00:00:00Z`).getUTCDay()), `${iso} is a weekday`);
+  }
+});
 
-  for (const iso of days) {
-    const beyond = iso > '2026-09-19';
+test('every record names its page and cites in a form the links can read', () => {
+  for (const iso of allDays) {
     for (const { id } of CHURCHES) {
       const rec = recordedDay(iso, id);
-      if (beyond) {
-        if (id === 'greek' || id === 'serbian') {
-          assert.equal(rec, null, `${iso} ${id}: not recorded past the four weeks, and not invented`);
-          continue;
-        }
-        if (id === 'russian' && iso > RUSSIAN_LAST) {
-          assert.equal(rec, null, `${iso} russian: past what days.pravoslavie.ru serves`);
-          continue;
-        }
-        if (id === 'romanian' && iso > ROMANIAN_LAST) {
-          assert.equal(rec, null, `${iso} romanian: past what doxologia.ro serves`);
-          continue;
-        }
-      }
-      assert.ok(rec, `${iso} ${id} is recorded`);
+      if (!rec) continue;
       if (id === 'greek' && GREEK_UNPUBLISHED.includes(iso)) {
         assert.equal(rec.readings.length, 0, `${iso} greek: nothing invented`);
         assert.match(rec.note, /saint\.gr had not yet published/, `${iso} greek says why it is empty`);
       } else {
-        // Two at least — an Apostle and a Gospel; some days print more (a feast's set, a Saturday's two Apostles).
-        assert.ok(rec.readings.length >= 2, `${iso} ${id} has an Apostle and a Gospel`);
+        assert.ok(rec.readings.length >= 1, `${iso} ${id} has a reading`);
       }
-      for (const r of rec.readings) assert.match(r.ref, /^[1-3]?\s?[A-Z][a-z]+ \d+:\d/, `${iso} ${id} reference "${r.ref}" is a normalised English reference`);
-      assert.match(rec.source.url, /^https:\/\/(days\.pravoslavie\.ru|doxologia\.ro|www\.saint\.gr|www\.pravoslavno\.rs)\//, `${iso} ${id} names the page it was read from`);
+      for (const { ref } of rec.readings) {
+        assert.match(ref, /^([1-3] )?[A-Z][a-z]+ \d+:\d/, `${iso} ${id} "${ref}"`);
+        // English letters surviving into Greek mean the book is missing from the table.
+        assert.doesNotMatch(refInLanguage(ref, 'el'), /[A-Za-z]/, `${iso} ${id} "${ref}"`);
+      }
+      assert.match(rec.source.url, HOSTS, `${iso} ${id} names the page it was read from`);
       for (const h of rec.hymns ?? []) {
         assert.equal(h.church, id, `${iso} ${id}: a day's hymn belongs to the church whose calendar printed it`);
         assert.ok(h.text.length > 40 && h.source?.url, `${iso} ${id}: a hymn carries its text and its source`);
       }
     }
   }
+});
 
-  // each source is followed to its own end and no further
-  assert.ok(recordedDay(RUSSIAN_LAST, 'russian'), 'the Russian is recorded to its last served day');
-  assert.ok(recordedDay(ROMANIAN_LAST, 'romanian'), 'the Romanian is recorded to its last served day');
-  assert.equal(days[days.length - 1], RUSSIAN_LAST, 'and the corpus stops with the later of the two');
-  assert.equal(recordedDay('2026-09-20', 'greek'), null, 'an unrecorded day is null, never invented');
-  assert.equal(recordedDay('2026-09-20', 'serbian'), null);
-  assert.ok(recordedDay('2026-09-20', 'russian'), 'but the day the site used to go dark on is lit');
+test('the days from the table read as their calendars print them', () => {
+  const read = (iso, church) => recordedDay(iso, church).readings.map((x) => [x.label, x.ref]);
+  for (const church of ['romanian', 'greek']) {
+    assert.deepEqual(read('2027-05-02', church).map((x) => x[1]), ['Acts 1:1-8', 'John 1:1-17'], `Pascha, ${church}`);
+  }
+  assert.deepEqual(read('2027-01-20', 'russian'), [
+    ['Epistle (Предтечи)', 'Acts 19:1-8'],
+    ['Gospel (Предтечи)', 'John 1:29-34'],
+  ]);
+  assert.deepEqual(read('2027-03-22', 'greek'), [
+    ['Παλαιά Διαθήκη', 'Isaiah 4:2-5:7'],
+    ['Παλαιά Διαθήκη', 'Genesis 3:21-4:7'],
+    ['Παλαιά Διαθήκη', 'Proverbs 3:34-4:22'],
+  ]);
+  assert.deepEqual(read('2026-12-22', 'serbian'), [
+    ['Апостол', 'Hebrews 9:8-10; 9:15-23'],
+    ['Јеванђеље', 'Mark 8:22-26'],
+  ]);
+  assert.equal(recordedDay('2027-05-02', 'romanian').source.url, 'https://doxologia.ro/calendar-ortodox/202705');
+  // A day transcribed whole keeps its title, its fast and its own source.
+  assert.match(recordedDay('2027-01-13', 'russian').source.url, /days\.pravoslavie\.ru/);
+});
+
+test('an Old Testament reading links to a Bible that has the book', () => {
+  assert.equal(bibleUrl('Isaiah 4:2-5:7', 'el'), 'https://www.wordproject.org/bibles/gk/23/4.htm');
+  assert.equal(bibleUrl('Genesis 3:21-4:7', 'sr'), 'https://www.wordproject.org/bibles/sr/01/3.htm');
+  assert.equal(bibleUrl('Matthew 19:16-26', 'el'), 'https://www.greekbible.com/matthew/19/');
 });
 
 test('the readings differ where the calendars differ, and agree where they agree', () => {

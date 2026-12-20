@@ -71,6 +71,7 @@
         "month": 1,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 21 ianuarie — «Sfântul Cuvios Maxim Mărturisitorul»",
         "url": "https://doxologia.ro/21-ianuarie",
@@ -86,6 +87,7 @@
         "month": 1,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 21ης Ιανουαρίου — «Όσιος Μάξιμος ο Ομολογητής»",
         "url": "https://www.saint.gr/01/21/index.aspx",
@@ -100,6 +102,7 @@
         "month": 1,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 03.02.2026 (21. јануар ст. ст.) — „Преподобни Максим Исповедник.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-02-03&prolog=1",

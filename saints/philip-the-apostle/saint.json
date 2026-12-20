@@ -51,6 +51,7 @@
         "month": 11,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 14 ноября ст. ст. — «Апостола Филиппа (ок. 81-96).»",
         "url": "https://days.pravoslavie.ru/Days/20261114.html",
@@ -82,6 +83,7 @@
         "calendar": "revised-julian",
         "note": "His own day in the Romanian calendar, where the line reads «Sfântul Apostol Filip, unul dintre cei 12 Apostoli», with a full life, a proper troparion and a canon. The day also holds Gregory Palamas and his family. The Synaxis of the Twelve on 30 iunie is recorded separately."
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 14 noiembrie — «† Sfântul Apostol Filip, unul dintre cei 12 Apostoli»",
         "url": "https://doxologia.ro/14-noiembrie",
@@ -111,6 +113,7 @@
         "month": 11,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 27.11.2025 (14. новембар ст. ст.) — „Св. апостол Филип.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2025-11-27&prolog=1",

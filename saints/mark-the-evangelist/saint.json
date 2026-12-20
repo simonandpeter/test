@@ -40,6 +40,7 @@
         "month": 4,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 25 апреля ст. ст. — «Апостола и евангелиста Марка (63).»",
         "url": "https://days.pravoslavie.ru/Days/20260425.html",
@@ -55,6 +56,7 @@
         "month": 4,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 25 aprilie — «Sfântul Apostol și Evanghelist Marcu»",
         "url": "https://doxologia.ro/25-aprilie",
@@ -69,6 +71,7 @@
         "month": 4,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 25ης Απριλίου — «Άγιος Μάρκος ο Απόστολος και Ευαγγελιστής»",
         "url": "https://www.saint.gr/04/25/index.aspx",
@@ -84,6 +87,7 @@
         "month": 4,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 08.05.2026 (25. април ст. ст.) — „Св. апостол и јеванђелист Марко.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-05-08&prolog=1",

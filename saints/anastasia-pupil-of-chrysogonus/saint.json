@@ -52,6 +52,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 22 декабря ст. ст. — «Вмц. Анастасии Узорешительницы (ок. 304).»",
         "url": "https://days.pravoslavie.ru/Days/20261222.html",
@@ -67,6 +68,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 22 decembrie — «Sfânta Mare Muceniță Anastasia»",
         "url": "https://doxologia.ro/22-decembrie",
@@ -81,6 +83,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 22ας Δεκεμβρίου — «Αγία Αναστασία η Μεγαλομάρτυς η Φαρμακολύτρια»",
         "url": "https://www.saint.gr/12/22/index.aspx",
@@ -96,6 +99,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 04.01.2026 (22. децембар ст. ст.) — „Света великомученица Анастасија Узорешителница и други с њом.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-01-04&prolog=1",

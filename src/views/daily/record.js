@@ -44,6 +44,7 @@ function readingLabel(label) {
   const kind =
     /^(epistle|apostol|απόστολος|апостол)$/i.test(base) ? R.epistle
     : /^(gospel|evanghelie|ευαγγέλιο|јеванђеље)$/i.test(base) ? R.gospel
+    : /^παλαιά διαθήκη$/i.test(base) ? R.prophecy
     : base;
   return qualifier ? `${kind} ${qualifier}` : kind;
 }
@@ -57,16 +58,18 @@ export function readingsMarkup(iso, churchId) {
      * March 2027 printed its fast, its tone and its week and looked whole,
      * with the half that is read off a calendar silently absent.
      *
-     * Only *past* the horizon. Inside it, a day with no readings is a day
-     * whose calendar prints none - saint.gr publishes about a fortnight ahead
-     * and those days carry a note of their own - which is a different fact and
-     * must not be told in these words.
+     * Inside the horizon a day with no readings has its own sentence: the
+     * Romanian calendar prints none on a Lenten weekday, and a calendar may
+     * have a gap. Null reach is the records not having landed, which is not a
+     * fact about the day.
      */
-    const reach = recordsReach();
-    if (!reach || iso <= reach) return '';
-    return `<p class="beyond-records utility">${esc(
-      fill(STRINGS.calendar.beyondRecords, { until: dayInWords(reach) }),
-    )}</p>`;
+    const reach = recordsReach(churchId);
+    if (!reach) return '';
+    return iso > reach
+      ? `<p class="beyond-records utility">${esc(
+          fill(STRINGS.calendar.beyondRecords, { until: dayInWords(reach) }),
+        )}</p>`
+      : `<p class="no-readings utility">${esc(STRINGS.calendar.noReadings)}</p>`;
   }
   const R = STRINGS.calendar.readings;
   const language = currentLanguage();

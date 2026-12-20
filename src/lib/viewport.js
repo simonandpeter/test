@@ -7,7 +7,7 @@
  * opener (2026-09-02, "this was only ever supposed to be a desktop only
  * addition"), the reckoning chooser (2026-09-02, "have the ability only on
  * desktop to click on this"), and with the chooser the choice itself
- * (`lib/church.js`'s `calendarFor`).
+ * (`lib/church.js`'s `reckoningInForce`).
  *
  * It is not the site's only breakpoint — `main.js` turns the nav into a strip
  * at 760 and All Saints picks its opening face at 700 — and those are theirs.

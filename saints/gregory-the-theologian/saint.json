@@ -51,6 +51,7 @@
         "month": 1,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 25 января ст. ст. — «Свт. Григория Богослова, архиеп. Константинопольского (389)»",
         "url": "https://days.pravoslavie.ru/Days/20260125.html",
@@ -69,6 +70,7 @@
         "month": 1,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 25 ianuarie — «Sfântul Ierarh Grigorie Teologul, Arhiepiscopul Constantinopolului»",
         "url": "https://doxologia.ro/25-ianuarie",
@@ -83,6 +85,7 @@
         "month": 1,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Ορθόδοξος Συναξαριστής (saint.gr), 25 Ιανουαρίου — «Άγιος Γρηγόριος ο Θεολόγος»",
         "url": "https://www.saint.gr/01/25/index.aspx",
@@ -99,6 +102,7 @@
         "calendar": "julian",
         "note": "The Ohrid Prologue keeps him again on 30. јануар ст. ст. (civil 2026-02-12, https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-02-12&prolog=1, read 3 October 2026), under the joint heading „Света Три Јерарха“; his own entry for 25. јануар closes „(в. 30. јануар)“ and the joint entry gives each of the three his own January day — „Василије 1. јануар, Григорије 25. јануар и Златоуст 27. јануар“. The corpus keeps one feast to a church, so he renders on 25 January only."
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 07.02.2026 (25. јануар ст. ст.) — „Свети Григорије Богослов, архиепископ цариградски.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-02-07&prolog=1",

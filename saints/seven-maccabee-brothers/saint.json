@@ -41,6 +41,7 @@
         "month": 8,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 1 августа ст. ст. — «Семи мучеников Маккавеев: Авима , Антонина , Гурия , Елеазара , Евсевона , Алима и Маркелла , матери их Соломонии и учителя их Елеазара (166 до Р.Х.).»",
         "url": "https://days.pravoslavie.ru/Days/20260801.html",
@@ -55,6 +56,7 @@
         "month": 8,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 1 august — «Sfinții 7 Mucenici Macabei, cu mama lor Solomoni și dascălul lor Eleazar»",
         "url": "https://doxologia.ro/1-august",
@@ -70,6 +72,7 @@
         "month": 8,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 1ης Αυγούστου — «Άγιοι Επτά Μακκαβαίοι, η μητέρα τους Σολομονή και ο διδάσκαλός τους Ελεάζαρος»",
         "url": "https://www.saint.gr/08/01/index.aspx",
@@ -85,6 +88,7 @@
         "month": 8,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 14.08.2026 (1. август ст. ст.) — „Седам Макавеја, Соломонија матер њихова и Елеазар свештеник.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-08-14&prolog=1",

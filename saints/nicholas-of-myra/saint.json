@@ -39,6 +39,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 6 декабря ст. ст. — «Святителя Николая, архиепископа Мир Ликийских чудотворца (ок. 345).»",
         "url": "https://days.pravoslavie.ru/Days/20261206.html",
@@ -54,6 +55,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 6 decembrie — «Sfântul Ierarh Nicolae, Arhiepiscopul Mirelor Lichiei»",
         "url": "https://doxologia.ro/6-decembrie",
@@ -68,6 +70,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 6ης Δεκεμβρίου — «Άγιος Νικόλαος Αρχιεπίσκοπος Μύρων της Λυκίας, ο Θαυματουργός»",
         "url": "https://www.saint.gr/12/06/index.aspx",
@@ -83,6 +86,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 19.12.2025 (6. децембар ст. ст.) — „Свети Николај Чудотворац, архиепископ мирликијски.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2025-12-19&prolog=1",

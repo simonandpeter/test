@@ -47,6 +47,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 20 decembrie — «Sfântul Sfințit Mucenic Ignatie Teoforul, Episcopul Antiohiei»",
         "url": "https://doxologia.ro/20-decembrie",
@@ -61,6 +62,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 20ης Δεκεμβρίου — «Άγιος Ιγνάτιος ο Θεοφόρος και Ιερομάρτυρας»",
         "url": "https://www.saint.gr/12/20/index.aspx",
@@ -76,6 +78,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 02.01.2026 (20. децембар ст. ст.) — „Свештеномученик Игњатије Богоносац.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-01-02&prolog=1",

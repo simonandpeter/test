@@ -38,6 +38,7 @@
         "month": 2,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 10 февраля ст. ст. — «Сщмч. Харалампия и с ним мчч. Порфирия, Ваптоса и трех мучениц (202).»",
         "url": "https://days.pravoslavie.ru/Days/20260210.html",
@@ -52,6 +53,7 @@
         "month": 2,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 10 februarie — «Sfântul Sfințit Mucenic Haralambie»",
         "url": "https://doxologia.ro/10-februarie",
@@ -66,6 +68,7 @@
         "month": 2,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 10ης Φεβρουαρίου — «Άγιος Χαράλαμπος ο Ιερομάρτυρας»",
         "url": "https://www.saint.gr/02/10/index.aspx",
@@ -81,6 +84,7 @@
         "month": 2,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 23.02.2026 (10. фебруар ст. ст.) — „Свештеномученик Харалампије.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-02-23&prolog=1",

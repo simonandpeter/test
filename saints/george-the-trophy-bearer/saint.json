@@ -37,6 +37,7 @@
         "month": 4,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 23 апреля ст. ст. — «Вмч. Георгия Победоносца (303).»",
         "url": "https://days.pravoslavie.ru/Days/20260423.html",
@@ -52,6 +53,7 @@
         "month": 4,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 23 aprilie — «Sfântul Mare Mucenic Gheorghe, Purtătorul de biruință»",
         "url": "https://doxologia.ro/23-aprilie",
@@ -66,6 +68,7 @@
         "month": 4,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 23ης Απριλίου — «Άγιος Γεώργιος ο Μεγαλομάρτυρας και Τροπαιοφόρος»",
         "url": "https://www.saint.gr/04/23/index.aspx",
@@ -81,6 +84,7 @@
         "month": 4,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 06.05.2026 (23. април ст. ст.) — „Св. вел. муч. Ђорђе.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-05-06&prolog=1",

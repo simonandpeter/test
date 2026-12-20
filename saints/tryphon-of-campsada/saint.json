@@ -44,6 +44,7 @@
         "month": 2,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 1 февраля ст. ст. — «Мч. Трифона (250).»",
         "url": "https://days.pravoslavie.ru/Days/20260201.html",
@@ -73,6 +74,7 @@
         "month": 2,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Ορθόδοξος Συναξαριστής (saint.gr), 1 Φεβρουαρίου — «Άγιος Τρύφων ο Μάρτυρας»",
         "url": "https://www.saint.gr/02/01/index.aspx",
@@ -87,6 +89,7 @@
         "month": 2,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 14.02.2026 (1. фебруар ст. ст.) — „Свети мученик Трифун.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-02-14&prolog=1",

@@ -1368,29 +1368,21 @@ test('no date carries a density dot, and a fast or a feast carries its own', asy
    * record carrying hymns — which is the rank cross the calendar itself
    * printed, since the harvest ships hymns only for its top-rank days.
    *
-   * 10 August 2026 is inside the Dormition Fast, and carries no feast — the
-   * civil 1st to the 14th under the Gregorian reckoning `ready`'s own default
-   * reads by since 2026-09-05 (`reckoningInForce`, `lib/church.js`; the
-   * Julian-observing Russian church keeps the same fast a fortnight later by
-   * the civil calendar, the civil 14th to the 27th, which is why the date
-   * moved off the 25th rather than the assertions below changing to match a
-   * reckoning this test was never about). Both facts are in the day button's
+   * 25 August 2026 is inside the Russian Dormition Fast, the civil 14th to
+   * the 27th, and carries no feast. Both facts are in the day button's
    * accessible name too: a dot says nothing to a screen reader, and colour
    * says nothing to a reader who cannot separate hues.
    */
   await ready(page);
   await phone(page);
-  await page.goto('/calendar/2026-08-10', { waitUntil: 'networkidle' });
+  await page.goto('/calendar/2026-08-25', { waitUntil: 'networkidle' });
   await expect(page.locator('.density')).toHaveCount(0);
   await expect(page.locator('.week-strip i')).toHaveCount(0);
-  // No dated commemorations fall on this civil day in the corpus so far, so
-  // the phrase for their count does not print at all — a fast is still a
-  // fast on a day with nothing else recorded for it.
-  await expect(page.locator('.week-strip [data-iso="2026-08-10"]')).toHaveAttribute(
+  await expect(page.locator('.week-strip [data-iso="2026-08-25"]')).toHaveAttribute(
     'aria-label',
-    /^Monday, 10 August 2026(?: - \d+ commemorations)? - a fast$/,
+    /^Tuesday, 25 August 2026(?: - \d+ commemorations)? - a fast$/,
   );
-  const today = page.locator('.week-strip [data-iso="2026-08-10"]');
+  const today = page.locator('.week-strip [data-iso="2026-08-25"]');
   await expect(today.locator('.mark-fast')).toHaveCount(1);
   await expect(today.locator('.mark-feast')).toHaveCount(0);
   // The marks are aria-hidden: what they say is said in words on the button.

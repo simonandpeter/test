@@ -66,6 +66,7 @@
         "month": 1,
         "calendar": "julian"
       },
+      "leads": true,
       "titles": [
         "Venerable",
         "the Great"
@@ -86,6 +87,7 @@
         "month": 1,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "titles": [
         "the Great",
         "Father of monasticism"
@@ -105,6 +107,7 @@
         "month": 1,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "titles": [
         "the Great"
       ],
@@ -122,6 +125,7 @@
         "month": 1,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 30.01.2026 (17. јануар ст. ст.) — „Преподобни Антоније Велики.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-01-30&prolog=1",

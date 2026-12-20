@@ -102,6 +102,7 @@
         "month": 1,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 27.01.2026 (14. јануар ст. ст.) — „Свети Сава, архиепископ српски.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-01-27&prolog=1",

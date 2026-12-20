@@ -55,6 +55,7 @@
         "calendar": "julian",
         "note": "His life page heads itself «День памяти: 28 ноября» and gives no other day."
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 28 ноября ст. ст. — «Прмч. и исп. Стефана Нового (767).»",
         "url": "https://days.pravoslavie.ru/Days/20261128.html",
@@ -69,6 +70,7 @@
         "month": 11,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 28 noiembrie — «Sfântul Cuvios Mucenic Ștefan cel Nou»",
         "url": "https://doxologia.ro/28-noiembrie",
@@ -83,6 +85,7 @@
         "month": 11,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 28ης Νοεμβρίου — «Όσιος Στέφανος ο Ομολογητής, ο Νέος»",
         "url": "https://www.saint.gr/11/28/index.aspx",
@@ -98,6 +101,7 @@
         "month": 11,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 11.12.2025 (28. новембар ст. ст.) — „Преп. муч. Стефан Нови.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2025-12-11&prolog=1",

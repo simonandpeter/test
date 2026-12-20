@@ -5,7 +5,6 @@ import { dayHero, fixedFeastOn } from '../../lib/fixed-feasts.js';
 import { cardCrop, columnCrop, heroCrop } from '../../lib/hero-crop.js';
 import { saintName } from '../../lib/honorific.js';
 import { currentLanguage, languageTag, translateOffice } from '../../lib/i18n.js';
-import { greatFeast } from '../../lib/liturgy.js';
 import { escapeHtml as esc, firstParagraphText, renderMarkdown, stripLeadingHeading } from '../../lib/markdown.js';
 import { nameDays } from '../../lib/name-days.js';
 import { REGISTER_LAYOUTS } from '../../lib/settings.js';
@@ -510,43 +509,11 @@ function emptyDayNote(iso) {
   const elsewhere = new Set(all.map((e) => e.slug).filter((slug) => !here.has(slug))).size;
   const church = churchName(state.calendar);
 
-  /*
-   * **A fourth, and it is the one that was wrong rather than missing.** The
-   * page's subject is a saint folder, so a day whose subject is a *feast* had
-   * no subject and fell straight to the silence: 28 August 2026 in the Russian
-   * calendar printed the Dormition's gold chip, the fast it earns, the feast's
-   * readings and the feast's troparion, with "Nothing in the Russian calendar
-   * today" sitting in the middle of them. The day was never empty; the corpus
-   * has no folder for any saint of it, which is a different sentence.
-   *
-   * The feast is read in the church's own calendar, exactly as the chip above
-   * reads it, so the Russian keeps the Dormition on the civil 28 August and
-   * the other three on the 15th - and the note follows the chip rather than
-   * guessing at the civil date.
-   *
-   * **It stays, and it is not dead code** (asked and answered, 2026-10-03).
-   * `e4e8de6a` gave eight of the Great Feasts a record of their own, and on
-   * those days the panel paints a feast hero and never reaches this function
-   * at all - which looks, from the eight, like a branch nothing can run. The
-   * others have no record: the Meeting and the Exaltation are the two of 2026,
-   * and a day whose church keeps one of them and whose corpus holds no folder
-   * for it lands here. `e2e/daily-panel.spec.js`'s 'a Great Feast with no
-   * record of its own still says what the day is' is that day, found rather
-   * than typed, so the branch has a test and the day it serves is real.
-   */
-  const feast = greatFeast(iso, state.calendar);
   // The day's own calendar, which is recorded further ahead than its saints
   // are folders and stops a good deal short of the feasts, which are computed.
   const recorded = Boolean(dayRecordFor(iso, state.calendar)?.readings?.length);
-  const lead = feast
-    ? [
-        fill(S.feast, { church, feast: STRINGS.calendar.feasts?.names?.[feast] ?? feast }),
-        recorded ? S.feastRecords : '',
-        S.feastNoSaints,
-      ]
-        .filter(Boolean)
-        .join(' ')
-    : elsewhere > 0
+  const lead =
+    elsewhere > 0
       ? fill(S.none, { church })
       : recorded
         ? fill(STRINGS.calendar.dayWithoutSaints, { reach: reachInWords() })
@@ -1074,7 +1041,7 @@ function fillWritings(box) {
 /**
  * A feast's hero, which is a saint's hero with the links taken out.
  *
- * `src/data/feasts-fixed.js` says why these eight days cannot be saint
+ * `src/data/feasts-fixed.js` says why these days cannot be saint
  * folders, and `lib/fixed-feasts.js` why the feast leads the day over any
  * saint of it. What is left for this file is one rule, and it is the reason
  * none of this reuses `heroArticle`, `heroIdentity` or `heroPicture`: **there
@@ -1105,8 +1072,8 @@ const feastPicture = (feast) =>
  *
  * None of the limits a saint's icon passes through apply here: `heroCrop`'s
  * 1:1.6, the phone's 3:2 band and `columnCrop`'s A4 all exist to stop one
- * folder of a growing corpus spending the window, and these are eight chosen
- * icons that stand between 1:1.22 and 1:1.5. So the box is the picture's own
+ * folder of a growing corpus spending the window, and these are chosen icons,
+ * every one a standing panel. So the box is the picture's own
  * ratio and `feast-hero.css` draws the image `contain` inside it, which cannot
  * crop even if a swapped-in icon and its recorded dimensions ever disagree.
  *
@@ -1143,10 +1110,8 @@ const feastArticle = (feast, body) => `
  *
  * A saint's credit rides in on the payload the life comes with; a feast has no
  * payload, so the one file that records what Commons stated is fetched on its
- * own. All eight sourced in October 2026 came back public domain, which owes
- * nobody a credit, so what this prints today is a licence rather than an
- * attribution. It is still not dressing: the next icon swapped in may be CC
- * BY-SA, whose licence obliges one, and `creditLine` is the only function that
+ * own. Most are public domain, which owes nobody a credit, and one is CC BY,
+ * whose licence obliges one; `creditLine` is the only function that
  * knows which licences owe a credit and which owe nothing.
  */
 function fillFeastCredit(root, feast) {

@@ -48,6 +48,7 @@
         "month": 10,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "doxologia.ro, 27 octombrie — «Sfântul Cuvios Dimitrie cel Nou, Ocrotitorul Bucureștilor»",
         "url": "https://doxologia.ro/27-octombrie",

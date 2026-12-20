@@ -37,6 +37,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 21 декабря ст. ст. — «Мц. Иулиании и с нею 500 мужей и 130-ти жен, в Никомидии пострадавших (304).»",
         "url": "https://days.pravoslavie.ru/Days/20261221.html",
@@ -52,6 +53,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "Calendarul zilei, Doxologia (doxologia.ro), 21 decembrie — «Sfânta Muceniță Iuliana din Nicomidia»",
         "url": "https://doxologia.ro/21-decembrie",
@@ -66,6 +68,7 @@
         "month": 12,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 21ης Δεκεμβρίου — «Αγία Ιουλιανή»",
         "url": "https://www.saint.gr/12/21/index.aspx",
@@ -81,6 +84,7 @@
         "month": 12,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 03.01.2026 (21. децембар ст. ст.) — „Света мученица Јулијана и шест стотина тридесет мученика с њом.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2026-01-03&prolog=1",

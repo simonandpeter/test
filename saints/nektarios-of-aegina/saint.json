@@ -57,6 +57,7 @@
         "calendar": "julian",
         "note": "His principal feast, the day of his repose in 1920, and the day the Russian calendar keeps him on. The Greek and Romanian calendars keep it too and also keep the translation of his relics on 3 September; both days are rows on this one record, which is the merge of the two folders this corpus held for him (the author’s ruling of 3 October 2026, TODO item 13)."
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 9 ноября ст. ст. — «Свт. Нектария Эгинского, митр. Пентапольского, чудотворца (1920)»",
         "url": "https://days.pravoslavie.ru/Days/20261109.html",
@@ -106,6 +107,7 @@
         "calendar": "revised-julian",
         "note": "The second Greek day on this record and the principal one: saint.gr’s life page heads «Τύπος εορτής: Σταθερή. Εορτάζει στις 9 Νοεμβρίου εκάστου έτους», and its entry is the same man as the 3 September translation — Anastasios Kephalas, born at Silivria of Eastern Thrace on 1 October 1846, metropolitan of Pentapolis, whose relics are on Aegina. The page is some 34,000 characters and only its opening and its list of relics have been read; its «Έτερον Ἀπολυτίκιον», its Οἶκος and its four Καθίσματα are not drafted."
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 9ης Νοεμβρίου — «Άγιος Νεκτάριος Μητροπολίτης Πενταπόλεως Αιγύπτου»",
         "url": "https://www.saint.gr/11/09/index.aspx",

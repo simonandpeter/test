@@ -38,6 +38,7 @@
         "month": 11,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православный церковный календарь, Сретенский монастырь (days.pravoslavie.ru), 12 ноября ст. ст. — «Свт. Иоанна Милостивого, патриарха Александрийского (616-620).»",
         "url": "https://days.pravoslavie.ru/Days/20261112.html",
@@ -52,6 +53,7 @@
         "month": 11,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "doxologia.ro, calendarul pentru 12 noiembrie — «Sfântul Ierarh Ioan cel Milostiv, Patriarhul Alexandriei»",
         "url": "https://doxologia.ro/12-noiembrie",
@@ -66,6 +68,7 @@
         "month": 11,
         "calendar": "revised-julian"
       },
+      "leads": true,
       "source": {
         "text": "saint.gr, το εορτολόγιο της 12ης Νοεμβρίου — «Άγιος Ιωάννης ο Ελεήμονας Αρχιεπίσκοπος Αλεξανδρείας»",
         "url": "https://www.saint.gr/11/12/index.aspx",
@@ -81,6 +84,7 @@
         "month": 11,
         "calendar": "julian"
       },
+      "leads": true,
       "source": {
         "text": "Православни подсетник (pravoslavno.rs), Охридски пролог за 25.11.2025 (12. новембар ст. ст.) — „Св. Јован Милостиви.“",
         "url": "https://www.pravoslavno.rs/index.php?q=citanja&datum=2025-11-25&prolog=1",

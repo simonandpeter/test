@@ -1096,9 +1096,8 @@ test('choosing Russian redraws the page in Russian, dates included, and it holds
   // own Julian reckoning, and a forced Gregorian reckoning here would price
   // the fast off the wrong 14 days entirely (see daily-panel.spec.js's own note
   // on this, and lib/church.js's `calendarFor`).
-  // And above 1024 px, because below it the reckoning is Gregorian whatever
-  // the church (author, 2026-09-12) and 26 August is then an ordinary day
-  // with no fast, no Julian numerals and none of what this test reads.
+  // And above 1024 px, because a phone prints civil dates and this test reads
+  // Julian numerals.
   await ready(page, { reckoning: null });
   await desk(page);
   await page.goto('/calendar/2026-08-26', { waitUntil: 'networkidle' });
