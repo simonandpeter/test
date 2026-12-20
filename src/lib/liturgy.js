@@ -8,11 +8,12 @@
  * calendars for the week of 23 August 2026 in tests/liturgy.test.mjs.
  *
  * What it does not do, on purpose: it states whether a day is a fast and which
- * fast, and the two allowances every typikon shares — fish on a Great Feast
- * that falls on a fast day, and the fast lifted entirely for Nativity and
- * Theophany — and nothing finer. Oil, wine and the grades between them differ
- * between the Greek and Slavic typika and want sourcing per church before the
- * site states them (git log).
+ * fast, the two allowances every typikon shares (fish on a Great Feast that
+ * falls on a fast day, and the fast lifted entirely for Nativity and
+ * Theophany), the fish days of the Nativity Fast, sourced per church below, and
+ * nothing finer. Oil, wine and the grades between them differ between the Greek
+ * and Slavic typika and want sourcing per church before the site states them
+ * (git log).
  */
 
 import { CHURCHES_BY_ID } from '../data/churches.js';
@@ -145,10 +146,37 @@ const md = (date) => date.month * 100 + date.day;
 const between = (x, a, b) => x >= a && x <= b;
 
 /**
+ * The fish days of the Nativity Fast, as each church's own calendar gives
+ * them (read 2026-12-20). `x` is the month-day in the calendar in force, `wd`
+ * the weekday, 0 = Sunday.
+ *
+ *   greek    — saint.gr/322/texts.aspx: every day but Wednesday and Friday to
+ *              17 December; the Entry whatever its weekday; the first day is
+ *              dry unless it is a Saturday or Sunday.
+ *   serbian  — pravoslavno.rs/post: Saturdays and Sundays, the Entry and Saint
+ *              Nicholas whatever their weekday, none in the last week. The page
+ *              gives no date for that week; its month grids for 2023–2028 carry
+ *              fish on 18 December and none from the 19th.
+ *   romanian — doxologia.ro/calendar-ortodox: Saturdays and Sundays from the
+ *              Entry to 19 December, read off its 2026 grid. The weekday feasts
+ *              it also marks move with the year, so those are recorded day by
+ *              day in data/liturgical-days.js.
+ *
+ * The Russian is absent because days.pravoslavie.ru prints an allowance on
+ * every day of the fast and serves no year past the recorded one.
+ */
+const NATIVITY_FISH = {
+  greek: (x, wd) =>
+    x === 1121 || (x <= 1217 && wd !== 3 && wd !== 5 && (x !== 1115 || wd === 0 || wd === 6)),
+  serbian: (x, wd) => x === 1121 || x === 1206 || (x <= 1218 && (wd === 0 || wd === 6)),
+  romanian: (x, wd) => x === 1121 || (between(x, 1121, 1219) && (wd === 0 || wd === 6)),
+};
+
+/**
  * Whether the day is a fast for this church, and which. `kind` is one of
  * 'fast', 'fish' (a fast day on which fish is permitted — a Great Feast on a
  * Wednesday or Friday, the Transfiguration inside the Dormition Fast, Palm
- * Sunday and the Annunciation inside Great Lent) or 'fast-free'; `reason`
+ * Sunday and the Annunciation inside Great Lent, `NATIVITY_FISH`) or 'fast-free'; `reason`
  * names the fast, the feast or the weekday. The dated fasts and feasts are
  * taken in the church's own calendar, which is why the Russian calendar is
  * still in the Dormition Fast when the Romanian and Greek are not.
@@ -222,7 +250,9 @@ export function fasting(iso, churchId) {
     return x === 806 ? { kind: 'fish', reason: 'the Transfiguration, in the Dormition Fast' } : { kind: 'fast', reason: 'the Dormition Fast' };
   }
   // The Nativity Fast, 15 November – 24 December.
-  if (x >= 1115 && x <= 1224) return { kind: 'fast', reason: 'the Nativity Fast' };
+  if (x >= 1115 && x <= 1224) {
+    return { kind: NATIVITY_FISH[churchId]?.(x, wd) ? 'fish' : 'fast', reason: 'the Nativity Fast' };
+  }
   // The Apostles' Fast, from the Monday after All Saints to 28 June — which
   // the New Calendar can shorten to nothing.
   if (d >= 57 && x <= 628 && x >= 501) return { kind: 'fast', reason: 'the Apostles’ Fast' };

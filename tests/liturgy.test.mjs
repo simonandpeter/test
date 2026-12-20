@@ -139,6 +139,38 @@ test('the other fasts and the feasts that lift them, in the church’s own calen
   assert.equal(fasting('2026-09-14', 'greek').reason, 'the Exaltation of the Cross');
 });
 
+/** The civil days of a fast that a church's rule gives fish on. */
+const fishDays = (church, from, to) => {
+  const found = [];
+  for (let d = new Date(`${from}T00:00:00Z`); d <= new Date(`${to}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1)) {
+    const iso = d.toISOString().slice(0, 10);
+    const f = fasting(iso, church);
+    assert.equal(f.reason, 'the Nativity Fast', `${church} ${iso}`);
+    if (f.kind === 'fish') found.push(iso.slice(5));
+  }
+  return found.join(' ');
+};
+
+test('the Nativity Fast gives fish on the days each church’s calendar does', () => {
+  // pravoslavno.rs/post, its РИБА cells. 2026 and 2025 put Saint Nicholas on a
+  // Saturday and a Friday; 2027 puts a Saturday on the first day of the last week.
+  assert.equal(fishDays('serbian', '2026-11-28', '2027-01-06'),
+    '11-28 11-29 12-04 12-05 12-06 12-12 12-13 12-19 12-20 12-26 12-27');
+  assert.equal(fishDays('serbian', '2025-11-28', '2026-01-06'),
+    '11-29 11-30 12-04 12-06 12-07 12-13 12-14 12-19 12-20 12-21 12-27 12-28');
+  assert.equal(fishDays('serbian', '2027-11-28', '2028-01-06'),
+    '11-28 12-04 12-05 12-11 12-12 12-18 12-19 12-25 12-26');
+  // saint.gr's rule: not Wednesday or Friday, none after 17 December.
+  assert.equal(fishDays('greek', '2026-11-15', '2026-12-24'),
+    '11-15 11-16 11-17 11-19 11-21 11-22 11-23 11-24 11-26 11-28 11-29 11-30 '
+    + '12-01 12-03 12-05 12-06 12-07 12-08 12-10 12-12 12-13 12-14 12-15 12-17');
+  assert.equal(fasting('2027-11-15', 'greek').kind, 'fast', 'the first day, a Monday, is dry');
+  assert.equal(fasting('2025-11-21', 'greek').kind, 'fish', 'the Entry on a Friday');
+  // doxologia.ro's 2026 grid, less the five weekday feasts recorded as notes.
+  assert.equal(fishDays('romanian', '2026-11-15', '2026-12-24'),
+    '11-21 11-22 11-28 11-29 12-05 12-06 12-12 12-13 12-19');
+});
+
 test('a Great Feast is named in the church own calendar, not the civil one', () => {
   // The Dormition is 15 August in every one of the four, and the four do not
   // agree on which civil day that is: Russian and Serbian keep the Julian

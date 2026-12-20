@@ -20,7 +20,9 @@
  *
  * Sources, read 2026-08-22 (23–29 August) and 2026-08-23 (30 August – 19 September):
  *   russian  — days.pravoslavie.ru/Days/2026MMDD.html (Julian date in the path)
- *   romanian — doxologia.ro/DD-august, doxologia.ro/DD-septembrie
+ *   romanian — doxologia.ro/DD-august, doxologia.ro/DD-septembrie; the fish days of
+ *              the Nativity Fast are an icon on doxologia.ro/calendar-ortodox/2026MM
+ *              (read 2026-12-20), which the day pages do not carry
  *   greek    — saint.gr/MM/DD/index.aspx
  *   serbian  — pravoslavno.rs/index.php?q=citanja&datum=YYYY-MM-DD (readings, the Prologue), ?tropar=MMDD (the day's troparion)
  */
@@ -3081,7 +3083,7 @@ export const LITURGICAL_DAYS = {
     romanian: {
       readings: [r('Apostol', 'Hebrews 9:1-7'), r('Evanghelie', 'Luke 10:38-42; 11:27-28')],
       title: 'Intrarea în biserică a Maicii Domnului',
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 21 noiembrie', url: 'https://doxologia.ro/21-noiembrie' },
       // the day doxologia marks with the rank cross, and the hymns it links for it
       hymns: [
@@ -3116,7 +3118,7 @@ export const LITURGICAL_DAYS = {
     romanian: {
       readings: [r('Apostol', 'Ephesians 5:8-19'), r('Evanghelie', 'Luke 12:16-21')],
       title: 'Duminica a 26-a după Rusalii (Pilda bogatului căruia i-a rodit țarina)',
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 22 noiembrie', url: 'https://doxologia.ro/22-noiembrie' },
       // the day doxologia marks with the rank cross, and the hymns it links for it
       hymns: [
@@ -3222,7 +3224,7 @@ export const LITURGICAL_DAYS = {
     },
     romanian: {
       readings: [r('Apostol', '1 Timothy 1:1-7'), r('Evanghelie', 'Luke 14:1; 14:12-15')],
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 23 noiembrie', url: 'https://doxologia.ro/23-noiembrie' },
     },
   },
@@ -3287,7 +3289,7 @@ export const LITURGICAL_DAYS = {
     },
     romanian: {
       readings: [r('Apostol', 'Galatians 3:8-12'), r('Evanghelie', 'Luke 9:57-62')],
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 28 noiembrie', url: 'https://doxologia.ro/28-noiembrie' },
     },
   },
@@ -3301,7 +3303,7 @@ export const LITURGICAL_DAYS = {
     romanian: {
       readings: [r('Apostol', 'Colossians 3:12-16'), r('Evanghelie', 'Luke 18:18-27')],
       title: 'Duminica a 30-a după Rusalii (Dregătorul bogat – Păzirea poruncilor)',
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 29 noiembrie', url: 'https://doxologia.ro/29-noiembrie' },
       // the day doxologia marks with the rank cross, and the hymns it links for it
       hymns: [
@@ -3344,7 +3346,7 @@ export const LITURGICAL_DAYS = {
     },
     romanian: {
       readings: [r('Apostol', '1 Corinthians 4:9-16'), r('Evanghelie', 'John 1:35-51')],
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 30 noiembrie', url: 'https://doxologia.ro/30-noiembrie' },
     },
   },
@@ -3357,7 +3359,7 @@ export const LITURGICAL_DAYS = {
     },
     romanian: {
       readings: [r('Apostol', '1 Timothy 5:11-21'), r('Evanghelie', 'Luke 17:26-37')],
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 1 decembrie', url: 'https://doxologia.ro/1-decembrie' },
     },
   },
@@ -3383,7 +3385,7 @@ export const LITURGICAL_DAYS = {
     },
     romanian: {
       readings: [r('Apostol', '1 Timothy 6:17-21'), r('Evanghelie', 'Luke 18:31-34')],
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 3 decembrie', url: 'https://doxologia.ro/3-decembrie' },
     },
   },
@@ -3430,7 +3432,7 @@ export const LITURGICAL_DAYS = {
     },
     romanian: {
       readings: [r('Apostol', 'Galatians 5:22-26; 6:1-2'), r('Evanghelie', 'Luke 10:19-21')],
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 5 decembrie', url: 'https://doxologia.ro/5-decembrie' },
     },
   },
@@ -3444,7 +3446,7 @@ export const LITURGICAL_DAYS = {
     romanian: {
       readings: [r('Apostol', 'Ephesians 6:10-17'), r('Apostol', 'Hebrews 13:17-21'), r('Evanghelie', 'Luke 13:10-17'), r('Evanghelie', 'Luke 6:17-23')],
       title: 'Duminica a 27-a după Rusalii (Tămăduirea femeii gârbove)',
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 6 decembrie', url: 'https://doxologia.ro/6-decembrie' },
       // the day doxologia marks with the rank cross, and the hymns it links for it
       hymns: [
@@ -3478,7 +3480,7 @@ export const LITURGICAL_DAYS = {
     },
     romanian: {
       readings: [r('Apostol', '2 Timothy 2:20-26'), r('Evanghelie', 'Luke 19:37-44')],
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 7 decembrie', url: 'https://doxologia.ro/7-decembrie' },
     },
   },
@@ -3543,7 +3545,7 @@ export const LITURGICAL_DAYS = {
     },
     romanian: {
       readings: [r('Apostol', 'Ephesians 1:16-23'), r('Evanghelie', 'Luke 12:32-40')],
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 12 decembrie', url: 'https://doxologia.ro/12-decembrie' },
     },
   },
@@ -3557,7 +3559,7 @@ export const LITURGICAL_DAYS = {
     romanian: {
       readings: [r('Apostol', 'Colossians 3:4-11'), r('Evanghelie', 'Luke 14:16-24')],
       title: 'Duminica a 28-a după Rusalii (a Sfinților Strămoși – Pilda celor poftiți la cină)',
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 13 decembrie', url: 'https://doxologia.ro/13-decembrie' },
       // the day doxologia marks with the rank cross, and the hymns it links for it
       hymns: [
@@ -3728,7 +3730,7 @@ export const LITURGICAL_DAYS = {
     },
     romanian: {
       readings: [r('Apostol', 'Ephesians 2:11-13'), r('Evanghelie', 'Luke 13:19-29')],
-      fastingNote: null,
+      fastingNote: 'Dezlegare la pește (însemnată în calendar)',
       source: { text: 'doxologia.ro, 19 decembrie', url: 'https://doxologia.ro/19-decembrie' },
     },
   },

@@ -184,6 +184,8 @@ export function periodsIn(cursor, church) {
     if (last && last.reason === reason && last.toDay === day - 1) {
       last.toDay = day;
       last.to = iso;
+      // A season that opens on a fish day is still a fast.
+      if (f.tone === 'fast') last.tone = 'fast';
       continue;
     }
     runs.push({ reason, tone: f.tone, from: iso, to: iso, toDay: day });

@@ -204,3 +204,12 @@ test('a reference becomes a Bible Gateway link in the NKJV', () => {
   );
   assert.match(bibleGatewayUrl('Luke 10:38-42; 11:27-28'), /search=Luke%2010%3A38-42%3B%2011%3A27-28&version=NKJV$/);
 });
+
+test('the Romanian fish days of the Nativity Fast are the ones doxologia.ro marks', () => {
+  const marked = Object.keys(LITURGICAL_DAYS)
+    .filter((iso) => /Dezlegare la pește/.test(recordedDay(iso, 'romanian')?.fastingNote ?? ''));
+  assert.deepEqual(marked.map((iso) => iso.slice(5)), [
+    '11-21', '11-22', '11-23', '11-28', '11-29', '11-30',
+    '12-01', '12-03', '12-05', '12-06', '12-07', '12-12', '12-13', '12-19',
+  ]);
+});

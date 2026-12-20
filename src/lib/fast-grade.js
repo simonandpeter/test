@@ -18,8 +18,9 @@
  * said what it allows; the page then says exactly that much and no more. The
  * one grade taken from anywhere else is `fish`, and only when liturgy.js has
  * already declared the day fish-permitted — that claim is liturgy.js's own,
- * made under the author's "the two allowances every typikon shares", and this
- * file merely names it in the same vocabulary as the rest.
+ * made under the author's "the two allowances every typikon shares" or from a
+ * church's published rule for the Nativity Fast, and this file merely names it
+ * in the same vocabulary as the rest.
  *
  * The vocabulary, strictest first:
  *
@@ -157,11 +158,9 @@ export function gradeFromNote(note) {
  * where the calendar published nothing it is the strictest reading of that
  * season, which errs toward asking more rather than permitting more.
  *
- * Where it errs it errs *knowably*, and one case is worth naming because it
- * is the most likely to be wrong: a Saturday or Sunday inside the Nativity
- * Fast, where the Romanian calendar does print «dezlegare la pește» on its
- * own site and this corpus never captured the note. Such a day now reads
- * Strict Fasting. Capturing those notes is the fix; the default is not.
+ * Where it errs it errs *knowably*: a fast day whose calendar allows oil, on
+ * a church whose notes were never captured, still reads Strict Fasting.
+ * Capturing those notes is the fix; the default is not.
  *
  * The one exception is a day this build already *knows* the allowance for
  * without reading it: `fasting.allows`, which today is Cheesefare Week alone
