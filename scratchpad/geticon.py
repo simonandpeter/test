@@ -7,7 +7,7 @@ The draft is a list of objects, each:
 
     {"slug": "...", "file": "File:Something.jpg", "why": "the identity evidence"}
 
-Everything else — the artist, the licence, the description, the 1200px URL — is
+Everything else — the artist, the licence, the description, the thumbnail URL — is
 taken from Commons' own `imageinfo`, not from whoever wrote the draft. That is
 the point: a sourcer can be wrong about a licence in a way nobody would catch,
 so the licence is never copied from the draft, and a file whose licence Commons
@@ -21,6 +21,8 @@ that was Arsenios of Cappadocia).
 """
 import io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
+from PIL import Image
+
 # Run under `-I` (which implies `-E`) PYTHONIOENCODING is ignored, so a Cyrillic
 # file title in a progress line raised UnicodeEncodeError and the caller's own
 # park-and-restore then put every folder back with nothing fetched.
@@ -28,7 +30,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 
 API = 'https://commons.wikimedia.org/w/api.php'
-UA = 'AgiosCorpus/1.0 (icon sourcing; contact via repository)'
+UA = 'icon-sourcing-script/1.0'
 OK_LICENCE = ('public domain', 'pd', 'cc0', 'cc by', 'cc-by', 'cc by-sa', 'cc-by-sa')
 
 draft_path = sys.argv[1]
@@ -73,25 +75,25 @@ def imageinfo(title, width):
 
 
 def info(title):
-    ii = imageinfo(title, 1200)
+    """**Never take the original, always a `/thumb/` URL at a listed width.**
+
+    Commons renders thumbnails only at the widths on https://w.wiki/GHai, and
+    answers 429 with a ten-minute `retry-after` to any other width and to an
+    original. Asking for a width at or above the file's own hands back the
+    original, so the width is the widest listed one the file is wider than.
+    """
+    ii = imageinfo(title, 1280)
     if ii is None:
         return None
-    """**Never take the original, always a `/thumb/` URL.**
-
-    Commons answers a thumbnail request for a file narrower than the width
-    asked for by handing back the original instead, on upload.wikimedia.org.
-    Those originals answer 429 to every attempt here, through the whole
-    backoff ladder, where a `/thumb/` URL comes down first time — which is what
-    stopped ten of the twenty icons of 2 October. So where the first answer is
-    not a thumb, ask again one pixel under the file's own width, which is a
-    width Commons will always render.
-    """
     native = ii.get('width') or 0
-    if '/thumb/' not in (ii.get('thumburl') or '') and native > 1:
-        time.sleep(2)
-        again = imageinfo(title, native - 1)
-        if again and '/thumb/' in (again.get('thumburl') or ''):
-            ii = dict(ii, thumburl=again['thumburl'], thumbwidth=again.get('thumbwidth'))
+    if '/thumb/' not in (ii.get('thumburl') or ''):
+        for width in (960, 500, 330):
+            if width < native:
+                time.sleep(1)
+                again = imageinfo(title, width)
+                if again and '/thumb/' in (again.get('thumburl') or ''):
+                    ii = dict(ii, thumburl=again['thumburl'], thumbwidth=again.get('thumbwidth'))
+                break
     meta = ii.get('extmetadata', {})
     def val(k):
         v = meta.get(k, {}).get('value')
@@ -165,6 +167,11 @@ for d, got in ready:
     images = os.path.join('saints', slug, 'images')
     os.makedirs(images, exist_ok=True)
     blob = get(got['thumb'], timeout=120)
+    if not blob.startswith(b'\xff\xd8'):
+        # A PNG's thumbnail is a PNG, and the file is served by its `.jpg` name.
+        out = io.BytesIO()
+        Image.open(io.BytesIO(blob)).convert('RGB').save(out, 'JPEG', quality=92)
+        blob = out.getvalue()
     io.open(os.path.join(images, 'icon.jpg'), 'wb').write(blob)
     note = ('Wikimedia Commons, “%s”%s — fetched %s at %spx. The licence is as Commons '
             'records it. Identified as this saint because: %s'

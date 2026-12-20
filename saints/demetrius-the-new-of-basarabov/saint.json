@@ -87,5 +87,11 @@
       "basis": "traditional",
       "note": "Two calendars disagree by nearly five centuries and neither reading is chosen. days.pravoslavie.ru prints «(1685)» after his name on 26 октября ст. ст. and its life says «Скончался в 1685 г.»; saint.gr, from which this folder was first read, says «Έζησε τον 13ο αιώνα μ.Χ. στην περίοδο της βασιλείας των Πέτρου και Ιωάννου Ασάν» and gives no year. No third source was read to break it. The interval holds both readings, as docs/CORPUS.md §3 requires. Read 4 October 2026."
     }
-  }
+  },
+  "images": [
+    {
+      "file": "images/icon.jpg",
+      "meta": "images/icon.meta.json"
+    }
+  ]
 }

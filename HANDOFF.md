@@ -62,21 +62,29 @@ its own script, and `TODO 23` holds the four questions they could not settle.
 hand-typed pairs could silently make — a coordinate written the wrong way
 round, which the schema accepts and which puts a pope in Albania.
 
-**THE COLOUR SWEEP IS CLOSED.** The queue measured 172 greyscale icons on
-16 October and `scratchpad/grey-queue.py` now measures **134**: thirty-eight
-are answered in colour, and **every one of the 134 that remain has been
-searched and refused with its reason recorded** — in
-`scratchpad/icon-colour-swaps-a.json`, `-b.json`, `-d.json` and
-`scratchpad/icon-refusals.json`. The last twelve were the ones no collector
-had ever reached, and all twelve refused: Protasius of Milan has sixty-five
-free files and not one names him rather than Ambrose or a church; Job the
-Long-Suffering reaches Patriarch Job of Moscow eighteen times over; and
-Anastasia Nikolaevna and Ignatius Brianchaninov are both answerable, both
-free, and both **measure saturation 0.0000** — a colour picture of either
-does not exist to be had.
+**The colour sweep reopened on 20 December, and most of the old refusals were
+weak searches.** `scratchpad/grey-queue.py` prints how many icons are still
+greyscale; `scratchpad/icon-colour-swaps-e.json` holds the seventy answered
+that day, each with its evidence. Four sources answered nearly all of them, and
+none is reached by typing a saint's English name:
 
-Re-running any of it will cost the API and find the same. What is open is not
-a search but the two readings in Item 15 below.
+- the **Menologion of Basil II** on Commons, for feasts September to February;
+- `Category:Menaion icons for Marble Palace's church - Chirikov` and
+  `- Dikarev`, one saint an icon. **Read the date painted at the foot.** The
+  file called Joseph is 31 July, Joseph of Arimathea; Philip is 14 November,
+  the Apostle; Cosmas is 1 July and Damian 1 November;
+- `Category:Menaion icons (TsAK)`, a seventeenth-century icon for each month,
+  cut up by saint. Several cuts are under 300 px wide and were left;
+- `Icons of …`, `Frescos of …` and `Mosaics of …` categories. Category members
+  list even while Commons' search answers `cirrussearch-too-busy-error`, **and
+  a search refused that way comes back as no results**, not as a failure.
+
+Chirikov's set also holds saints whose folders have no icon at all, among them
+Lucillian, Therapon of Cyprus, Cosmas of Rome and Damian of Asia.
+
+**Commons renders thumbnails only at listed widths** (330, 500, 960, 1280) and
+answers 429 to any other and, after a few, to originals. `geticon.py` asks for
+a listed one.
 
 **Four swaps were made, looked at, and taken back out**, which is the one bar
 a script cannot clear: whether the picture reads as that saint in a 352 px
@@ -188,8 +196,7 @@ they answer with churches named after these saints.
    `erasmus-of-the-kyiv-caves` are the same Caves monk on the same Julian 24
    February, and the merge-if-same rule applies. A pass of its own: it unions
    attestations, carries name forms, repoints `related` and deletes a slug.
-6. **Item 15's two** — whether a greyscale plate is worth replacing with a
-   colour miniature, and whether a 560 px icon in a 1000 px slot is worth
+6. **Item 15's second** — whether a 560 px icon in a 1000 px slot is worth
    replacing when nothing upscales.
 
 
